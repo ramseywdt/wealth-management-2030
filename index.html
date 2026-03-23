@@ -1,0 +1,1612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WealthOS 2030 — Future of Wealth Management</title>
+<style>
+:root {
+  --navy: #0a0f1e;
+  --navy2: #0d1530;
+  --navy3: #111c3e;
+  --slate: #1a2340;
+  --slate2: #1e2a4a;
+  --card: #162040;
+  --card2: #1c2850;
+  --gold: #c9a84c;
+  --gold2: #e0c070;
+  --gold3: #f0d080;
+  --amber: #f5a623;
+  --white: #ffffff;
+  --white2: #e8eaf0;
+  --muted: #8892a4;
+  --muted2: #6b7590;
+  --green: #00d4a0;
+  --green2: #00b887;
+  --red: #ff5c6c;
+  --blue: #4a9eff;
+  --purple: #9b6dff;
+  --border: rgba(201,168,76,0.15);
+  --border2: rgba(255,255,255,0.07);
+  --glow: 0 0 30px rgba(201,168,76,0.15);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--navy);
+  color: var(--white);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── TOP NAV ─────────────────────────────────────────────── */
+.topnav {
+  position: fixed; top:0; left:0; right:0; z-index:1000;
+  background: rgba(10,15,30,0.92);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 32px; height: 64px;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px; margin-right: 40px;
+}
+.logo-mark {
+  width: 34px; height: 34px; background: linear-gradient(135deg, var(--gold), var(--amber));
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 16px; color: var(--navy);
+}
+.logo-text { font-size: 18px; font-weight: 700; letter-spacing: -0.3px; }
+.logo-text span { color: var(--gold); }
+
+.view-toggle {
+  display: flex; background: var(--slate); border-radius: 10px;
+  padding: 4px; gap: 2px;
+}
+.view-btn {
+  padding: 7px 18px; border-radius: 7px; border: none; cursor: pointer;
+  font-size: 13px; font-weight: 600; transition: all 0.25s; color: var(--muted);
+  background: transparent; letter-spacing: 0.2px;
+}
+.view-btn.active {
+  background: linear-gradient(135deg, var(--gold), var(--amber));
+  color: var(--navy); box-shadow: 0 2px 12px rgba(201,168,76,0.35);
+}
+.nav-right { margin-left: auto; display: flex; align-items: center; gap: 16px; }
+.arch-btn {
+  padding: 8px 18px; border-radius: 8px; border: 1px solid var(--border);
+  background: transparent; color: var(--gold); font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all 0.25s; letter-spacing: 0.3px;
+}
+.arch-btn:hover { background: rgba(201,168,76,0.1); }
+.arch-btn.active { background: rgba(201,168,76,0.15); border-color: var(--gold); }
+.nav-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, #4a9eff, #9b6dff);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.3)} }
+
+/* ─── MAIN CONTENT ────────────────────────────────────────── */
+.main { padding-top: 64px; min-height: 100vh; }
+.view { display: none; }
+.view.active { display: block; }
+
+/* ─── CLIENT VIEW ─────────────────────────────────────────── */
+#client-view { padding: 28px 32px; }
+.client-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto;
+  gap: 20px;
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: 16px;
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+.card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.3), transparent);
+}
+.card-label {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  color: var(--muted); text-transform: uppercase; margin-bottom: 8px;
+}
+.card-value {
+  font-size: 32px; font-weight: 800; letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--white), var(--white2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.card-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.card-delta {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 700;
+  margin-top: 8px;
+}
+.card-delta.up { background: rgba(0,212,160,0.15); color: var(--green); }
+.card-delta.down { background: rgba(255,92,108,0.15); color: var(--red); }
+
+/* Portfolio header */
+.portfolio-header {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; gap: 24px; padding: 28px 32px;
+  background: linear-gradient(135deg, var(--card) 0%, var(--navy3) 100%);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  position: relative; overflow: hidden;
+}
+.portfolio-header::after {
+  content:''; position:absolute; right:-60px; top:-60px;
+  width:250px; height:250px; border-radius:50%;
+  background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.portfolio-name { font-size: 22px; font-weight: 800; }
+.portfolio-name span { color: var(--gold); }
+.portfolio-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.25);
+  color: var(--gold); padding: 4px 12px; border-radius: 20px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase;
+  margin-top: 6px;
+}
+.portfolio-aum { margin-left: auto; text-align: right; }
+.portfolio-aum .big { font-size: 42px; font-weight: 900; letter-spacing: -2px;
+  background: linear-gradient(135deg, var(--gold2), var(--gold3));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.portfolio-aum .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* Stat cards */
+.stat-cards { grid-column: 1/-1; display: grid; grid-template-columns: repeat(4,1fr); gap:16px; }
+
+/* Donut Chart Card */
+.donut-card { grid-column: span 1; }
+.donut-wrap { position:relative; width:160px; height:160px; margin: 16px auto; }
+.donut-center {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  text-align:center;
+}
+.donut-center .pct { font-size:24px; font-weight:800; color:var(--white); }
+.donut-center .lbl { font-size:10px; color:var(--muted); letter-spacing:0.5px; }
+.legend { margin-top:16px; display:flex; flex-direction:column; gap:8px; }
+.legend-item {
+  display:flex; align-items:center; justify-content:space-between;
+  font-size:12px;
+}
+.legend-dot { width:8px; height:8px; border-radius:2px; margin-right:8px; flex-shrink:0; }
+.legend-left { display:flex; align-items:center; color:var(--white2); }
+.legend-pct { color:var(--muted); font-weight:600; }
+
+/* Performance Graph */
+.perf-card { grid-column: span 2; }
+.chart-container { width:100%; height:180px; position:relative; margin-top:16px; }
+.chart-tabs {
+  display:flex; gap:8px; margin-bottom:12px;
+}
+.chart-tab {
+  padding:4px 12px; border-radius:6px; font-size:11px; font-weight:700;
+  cursor:pointer; transition:all 0.2s; color:var(--muted);
+  background:transparent; border:1px solid transparent;
+}
+.chart-tab.active {
+  background:rgba(201,168,76,0.15); border-color:var(--border);
+  color:var(--gold);
+}
+
+/* AI Advisor Chat */
+.chat-card { grid-column: span 2; }
+.chat-messages {
+  height: 260px; overflow-y: auto; padding: 12px 0;
+  display: flex; flex-direction: column; gap: 12px;
+  scrollbar-width: thin; scrollbar-color: var(--slate2) transparent;
+}
+.msg { display:flex; gap:10px; }
+.msg.user { flex-direction:row-reverse; }
+.msg-avatar {
+  width:32px; height:32px; border-radius:50%; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700;
+}
+.msg.ai .msg-avatar { background: linear-gradient(135deg,var(--gold),var(--amber)); color:var(--navy); }
+.msg.user .msg-avatar { background: linear-gradient(135deg,var(--blue),var(--purple)); }
+.msg-bubble {
+  max-width: 85%; padding:10px 14px; border-radius:14px; font-size:13px; line-height:1.5;
+}
+.msg.ai .msg-bubble {
+  background: var(--slate2); color:var(--white2); border-radius:4px 14px 14px 14px;
+}
+.msg.user .msg-bubble {
+  background: linear-gradient(135deg,rgba(74,158,255,0.2),rgba(155,109,255,0.2));
+  border:1px solid rgba(74,158,255,0.2); color:var(--white); border-radius:14px 4px 14px 14px;
+}
+.msg-name { font-size:10px; color:var(--muted); margin-bottom:4px; font-weight:600; letter-spacing:0.5px; }
+.typing-indicator { display:flex; gap:4px; padding:4px 0; }
+.typing-dot {
+  width:6px; height:6px; border-radius:50%; background:var(--gold);
+  animation: typingBounce 1.2s infinite;
+}
+.typing-dot:nth-child(2) { animation-delay:0.2s; }
+.typing-dot:nth-child(3) { animation-delay:0.4s; }
+@keyframes typingBounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+.chat-input-row {
+  display:flex; gap:8px; margin-top:14px; align-items:center;
+}
+.chat-input {
+  flex:1; background:var(--slate2); border:1px solid var(--border2);
+  border-radius:10px; padding:10px 14px; color:var(--white); font-size:13px;
+  outline:none; transition:border 0.2s;
+}
+.chat-input:focus { border-color:rgba(201,168,76,0.4); }
+.chat-input::placeholder { color:var(--muted2); }
+.chat-send {
+  width:40px; height:40px; border-radius:10px; border:none;
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  color:var(--navy); cursor:pointer; display:flex; align-items:center; justify-content:center;
+  font-size:16px; transition:transform 0.15s, opacity 0.15s;
+}
+.chat-send:hover { transform:scale(1.05); }
+.quick-prompts {
+  display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;
+}
+.qprompt {
+  padding:5px 10px; border-radius:20px; font-size:11px; font-weight:600;
+  border:1px solid var(--border); color:var(--muted); cursor:pointer;
+  transition:all 0.2s; background:transparent;
+}
+.qprompt:hover { border-color:rgba(201,168,76,0.4); color:var(--gold); background:rgba(201,168,76,0.06); }
+
+/* Insights / Nudges */
+.insights-card { grid-column: span 1; }
+.nudge {
+  display:flex; gap:12px; padding:12px; border-radius:10px;
+  background:var(--slate2); border:1px solid var(--border2); margin-bottom:10px;
+  cursor:pointer; transition:all 0.2s;
+}
+.nudge:hover { border-color:rgba(201,168,76,0.3); background:rgba(201,168,76,0.05); }
+.nudge-icon {
+  width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center;
+  font-size:16px; flex-shrink:0;
+}
+.nudge-icon.green { background:rgba(0,212,160,0.15); }
+.nudge-icon.amber { background:rgba(245,166,35,0.15); }
+.nudge-icon.blue { background:rgba(74,158,255,0.15); }
+.nudge-icon.purple { background:rgba(155,109,255,0.15); }
+.nudge-title { font-size:12px; font-weight:700; color:var(--white2); margin-bottom:2px; }
+.nudge-desc { font-size:11px; color:var(--muted); line-height:1.4; }
+.nudge-tag {
+  margin-left:auto; align-self:flex-start; padding:2px 8px; border-radius:10px;
+  font-size:10px; font-weight:700; letter-spacing:0.3px; white-space:nowrap;
+}
+.nudge-tag.action { background:rgba(245,166,35,0.2); color:var(--amber); }
+.nudge-tag.info { background:rgba(74,158,255,0.15); color:var(--blue); }
+.nudge-tag.alert { background:rgba(255,92,108,0.15); color:var(--red); }
+
+/* Wealth Team */
+.team-card { grid-column: 1/-1; }
+.team-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:16px; }
+.team-member {
+  background:var(--slate2); border:1px solid var(--border2);
+  border-radius:12px; padding:18px; text-align:center; transition:all 0.25s; cursor:pointer;
+  position:relative; overflow:hidden;
+}
+.team-member:hover { border-color:rgba(201,168,76,0.35); transform:translateY(-2px); box-shadow:var(--glow); }
+.team-member::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:2px;
+}
+.team-member.human::before { background:linear-gradient(90deg,var(--gold),var(--amber)); }
+.team-member.ai::before { background:linear-gradient(90deg,var(--blue),var(--purple)); }
+.team-member.risk::before { background:linear-gradient(90deg,var(--red),#ff9966); }
+.team-member.goals::before { background:linear-gradient(90deg,var(--green),#66d9b8); }
+.member-avatar {
+  width:54px; height:54px; border-radius:50%; margin:0 auto 12px;
+  display:flex; align-items:center; justify-content:center; font-size:22px;
+}
+.member-avatar.human { background:linear-gradient(135deg,var(--gold),var(--amber)); }
+.member-avatar.ai { background:linear-gradient(135deg,var(--blue),var(--purple)); }
+.member-avatar.risk { background:linear-gradient(135deg,var(--red),#ff9966); }
+.member-avatar.goals { background:linear-gradient(135deg,var(--green),#66d9b8); }
+.member-name { font-size:13px; font-weight:700; color:var(--white); margin-bottom:3px; }
+.member-role { font-size:11px; color:var(--muted); margin-bottom:8px; }
+.member-badge {
+  display:inline-block; padding:3px 10px; border-radius:10px; font-size:10px; font-weight:700;
+  letter-spacing:0.5px;
+}
+.member-badge.human { background:rgba(201,168,76,0.15); color:var(--gold); }
+.member-badge.ai { background:rgba(74,158,255,0.15); color:var(--blue); }
+.member-status {
+  display:flex; align-items:center; justify-content:center; gap:5px;
+  font-size:10px; color:var(--green); margin-top:8px;
+}
+.status-dot { width:5px; height:5px; border-radius:50%; background:var(--green); animation:pulse 2s infinite; }
+
+/* ─── RM COCKPIT VIEW ────────────────────────────────────── */
+#rm-view { padding: 28px 32px; }
+.rm-grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.section-title {
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  color: var(--muted); text-transform: uppercase; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-title::after {
+  content:''; flex:1; height:1px; background:var(--border2);
+}
+
+/* RM Header */
+.rm-header {
+  grid-column: 1/-1; background:var(--card); border:1px solid var(--border);
+  border-radius:18px; padding:24px 32px; display:flex; align-items:center; gap:24px;
+  position:relative; overflow:hidden;
+}
+.rm-header::after {
+  content:'ORCHESTRATOR'; position:absolute; right:32px; top:50%; transform:translateY(-50%);
+  font-size:80px; font-weight:900; color:rgba(201,168,76,0.04); letter-spacing:-2px;
+  pointer-events:none;
+}
+.rm-avatar {
+  width:60px; height:60px; border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),var(--amber));
+  display:flex; align-items:center; justify-content:center;
+  font-size:24px; font-weight:800; color:var(--navy); flex-shrink:0;
+}
+.rm-info .rm-name { font-size:20px; font-weight:800; }
+.rm-info .rm-title { font-size:13px; color:var(--muted); margin-top:2px; }
+.rm-stats {
+  display:flex; gap:32px; margin-left:auto;
+}
+.rm-stat { text-align:center; }
+.rm-stat .val { font-size:24px; font-weight:800; color:var(--gold); }
+.rm-stat .lbl { font-size:11px; color:var(--muted); margin-top:2px; }
+.rm-tag {
+  padding:4px 14px; border-radius:20px; font-size:11px; font-weight:700;
+  background:rgba(0,212,160,0.15); color:var(--green); border:1px solid rgba(0,212,160,0.25);
+  display:flex; align-items:center; gap:6px;
+}
+
+/* Client Book */
+.client-item {
+  background:var(--slate2); border:1px solid var(--border2);
+  border-radius:12px; padding:14px; margin-bottom:10px;
+  cursor:pointer; transition:all 0.2s; display:flex; align-items:center; gap:12px;
+}
+.client-item:hover { border-color:rgba(201,168,76,0.3); }
+.client-item.selected { border-color:var(--gold); background:rgba(201,168,76,0.06); }
+.ci-avatar {
+  width:40px; height:40px; border-radius:50%; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700;
+}
+.ci-info { flex:1; min-width:0; }
+.ci-name { font-size:13px; font-weight:700; color:var(--white); }
+.ci-right { text-align:right; }
+.priority-score {
+  font-size:13px; font-weight:800; padding:2px 8px; border-radius:6px;
+}
+.priority-score.high { background:rgba(255,92,108,0.2); color:var(--red); }
+.priority-score.med { background:rgba(245,166,35,0.2); color:var(--amber); }
+.priority-score.low { background:rgba(0,212,160,0.15); color:var(--green); }
+.ai-flag-tag {
+  display:inline-flex; align-items:center; gap:4px;
+  padding:2px 7px; border-radius:10px; font-size:10px; font-weight:600;
+  margin-top:4px;
+}
+.ai-flag-tag.rebal { background:rgba(74,158,255,0.15); color:var(--blue); }
+.ai-flag-tag.tax { background:rgba(0,212,160,0.12); color:var(--green); }
+.ai-flag-tag.risk { background:rgba(255,92,108,0.15); color:var(--red); }
+.ai-flag-tag.life { background:rgba(155,109,255,0.15); color:var(--purple); }
+
+/* Agent Command Center */
+.agents-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.agent-card {
+  background:var(--slate2); border:1px solid var(--border2);
+  border-radius:12px; padding:16px; position:relative; overflow:hidden;
+  transition:all 0.3s;
+}
+.agent-card.working { border-color:rgba(74,158,255,0.35); }
+.agent-card.done { border-color:rgba(0,212,160,0.25); }
+.agent-card.waiting { border-color:var(--border2); opacity:0.7; }
+.agent-header { display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.agent-icon {
+  width:36px; height:36px; border-radius:9px;
+  display:flex; align-items:center; justify-content:center; font-size:16px;
+}
+.agent-name { font-size:13px; font-weight:700; color:var(--white); }
+.agent-role { font-size:10px; color:var(--muted); margin-top:1px; }
+.agent-status-badge {
+  margin-left:auto; display:flex; align-items:center; gap:5px;
+  padding:3px 9px; border-radius:10px; font-size:10px; font-weight:700;
+}
+.agent-status-badge.working { background:rgba(74,158,255,0.15); color:var(--blue); }
+.agent-status-badge.done { background:rgba(0,212,160,0.15); color:var(--green); }
+.agent-status-badge.waiting { background:rgba(100,110,130,0.2); color:var(--muted); }
+.status-spin {
+  width:7px; height:7px; border-radius:50%; border:2px solid currentColor;
+  border-top-color:transparent; animation:spin 1s linear infinite;
+}
+@keyframes spin { to{transform:rotate(360deg)} }
+.agent-progress {
+  height:3px; background:var(--slate); border-radius:2px; margin:8px 0; overflow:hidden;
+}
+.agent-progress-bar {
+  height:100%; border-radius:2px;
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  animation:progressAnim 2.5s ease-in-out infinite;
+}
+@keyframes progressAnim { 0%{width:15%} 50%{width:85%} 100%{width:95%} }
+.agent-activity { font-size:11px; color:var(--muted); font-style:italic; }
+.agent-output {
+  font-size:11px; color:var(--green2); margin-top:6px; padding:8px;
+  background:rgba(0,212,160,0.05); border-radius:6px; line-height:1.4;
+}
+.rm-action-row {
+  display:flex; gap:10px; margin-top:16px;
+}
+.rm-action-btn {
+  flex:1; padding:10px; border-radius:10px; border:none; cursor:pointer;
+  font-size:12px; font-weight:700; letter-spacing:0.3px; transition:all 0.2s;
+}
+.rm-action-btn.primary {
+  background:linear-gradient(135deg,var(--gold),var(--amber)); color:var(--navy);
+}
+.rm-action-btn.secondary {
+  background:var(--slate); color:var(--white2); border:1px solid var(--border2);
+}
+.rm-action-btn:hover { transform:translateY(-1px); opacity:0.9; }
+
+/* ─── AGENT DETAIL DRAWER ─────────────────────────────────── */
+.agent-card { cursor:pointer; }
+.agent-card:hover { transform:translateY(-1px); box-shadow:0 4px 20px rgba(0,0,0,0.3); }
+.agent-view-btn {
+  display:block; width:100%; margin-top:10px; padding:6px 10px; border-radius:7px;
+  border:1px solid var(--border2); background:transparent; color:var(--muted);
+  font-size:11px; font-weight:600; cursor:pointer; text-align:center; transition:all 0.2s;
+}
+.agent-view-btn:hover { border-color:var(--gold); color:var(--gold); background:rgba(201,168,76,0.06); }
+.agent-drawer {
+  position:fixed; top:64px; right:0; bottom:0; width:760px;
+  background:var(--navy2); border-left:1px solid var(--border);
+  z-index:850; display:none; flex-direction:column;
+  box-shadow:-20px 0 60px rgba(0,0,0,0.5);
+}
+.agent-drawer.open { display:flex; animation:slideIn 0.3s cubic-bezier(0.2,0,0,1); }
+@keyframes slideIn { from{transform:translateX(40px);opacity:0} to{transform:translateX(0);opacity:1} }
+.drawer-header {
+  display:flex; align-items:center; gap:14px; padding:20px 28px;
+  border-bottom:1px solid var(--border2); flex-shrink:0;
+}
+.drawer-icon {
+  width:44px; height:44px; border-radius:11px;
+  display:flex; align-items:center; justify-content:center; font-size:20px;
+}
+.drawer-title { font-size:18px; font-weight:800; }
+.drawer-subtitle { font-size:12px; color:var(--muted); margin-top:2px; }
+.drawer-close {
+  margin-left:auto; width:32px; height:32px; border-radius:8px; border:none;
+  background:var(--slate2); color:var(--muted); cursor:pointer; font-size:16px;
+  display:flex; align-items:center; justify-content:center; transition:all 0.2s;
+}
+.drawer-close:hover { background:var(--slate); color:var(--white); }
+.drawer-tabs {
+  display:flex; gap:0; padding:0 28px; border-bottom:1px solid var(--border2);
+  flex-shrink:0;
+}
+.drawer-tab {
+  padding:12px 18px; font-size:12px; font-weight:600; color:var(--muted);
+  cursor:pointer; border-bottom:2px solid transparent; transition:all 0.2s;
+}
+.drawer-tab.active { color:var(--gold); border-bottom-color:var(--gold); }
+.drawer-body { flex:1; overflow-y:auto; padding:24px 28px; }
+/* Drawer content components */
+.d-section { margin-bottom:28px; }
+.d-section-title {
+  font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--muted); margin-bottom:14px; display:flex; align-items:center; gap:8px;
+}
+.d-section-title::after { content:''; flex:1; height:1px; background:var(--border2); }
+.d-table { width:100%; border-collapse:collapse; font-size:12px; }
+.d-table th {
+  text-align:left; padding:8px 10px; font-size:10px; font-weight:700; letter-spacing:0.8px;
+  color:var(--muted); text-transform:uppercase; border-bottom:1px solid var(--border2);
+}
+.d-table td { padding:10px 10px; border-bottom:1px solid rgba(255,255,255,0.04); color:var(--white2); }
+.d-table tr:hover td { background:rgba(255,255,255,0.02); }
+.d-metric-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:20px; }
+.d-metric {
+  background:var(--card); border:1px solid var(--border2); border-radius:10px; padding:14px;
+}
+.d-metric-label { font-size:10px; color:var(--muted); font-weight:700; letter-spacing:0.8px; text-transform:uppercase; margin-bottom:6px; }
+.d-metric-val { font-size:20px; font-weight:800; }
+.d-metric-sub { font-size:10px; color:var(--muted); margin-top:3px; }
+.d-metric-val.green { color:var(--green); }
+.d-metric-val.red { color:var(--red); }
+.d-metric-val.gold { color:var(--gold); }
+.d-metric-val.blue { color:var(--blue); }
+.badge { display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:10px; font-size:10px; font-weight:700; }
+.badge.green { background:rgba(0,212,160,0.15); color:var(--green); }
+.badge.red { background:rgba(255,92,108,0.15); color:var(--red); }
+.badge.amber { background:rgba(245,166,35,0.18); color:var(--amber); }
+.badge.blue { background:rgba(74,158,255,0.15); color:var(--blue); }
+.badge.purple { background:rgba(155,109,255,0.15); color:var(--purple); }
+.badge.gold { background:rgba(201,168,76,0.15); color:var(--gold); }
+.progress-bar-wrap { display:flex; align-items:center; gap:10px; }
+.progress-bar-bg { flex:1; height:6px; background:var(--slate); border-radius:3px; overflow:hidden; }
+.progress-bar-fill { height:100%; border-radius:3px; }
+.goal-row { display:flex; flex-direction:column; gap:8px; padding:14px; background:var(--card); border:1px solid var(--border2); border-radius:10px; margin-bottom:10px; }
+.goal-row-top { display:flex; align-items:center; gap:10px; }
+.goal-row-icon { font-size:18px; width:32px; text-align:center; }
+.goal-row-name { font-size:13px; font-weight:700; flex:1; }
+.goal-row-pct { font-size:14px; font-weight:800; }
+.goal-row-meta { display:flex; gap:16px; font-size:11px; color:var(--muted); padding-left:42px; }
+.goal-row-meta span strong { color:var(--white2); }
+.stress-item { display:flex; align-items:center; gap:12px; padding:10px 14px; background:var(--card); border-radius:8px; margin-bottom:8px; }
+.stress-scenario { font-size:12px; font-weight:700; flex:1; }
+.stress-impact { font-size:13px; font-weight:800; }
+.stress-recovery { font-size:11px; color:var(--muted); }
+.compliance-item { display:flex; align-items:center; gap:12px; padding:12px; border-radius:8px; margin-bottom:8px; border:1px solid var(--border2); background:var(--card); }
+.compliance-icon { font-size:16px; width:28px; text-align:center; }
+.compliance-rule { font-size:12px; font-weight:700; color:var(--white2); }
+.compliance-detail { font-size:11px; color:var(--muted); margin-top:2px; }
+.news-item { display:flex; gap:12px; padding:12px 0; border-bottom:1px solid var(--border2); }
+.news-sentiment { width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:800; flex-shrink:0; }
+.news-headline { font-size:12px; font-weight:600; color:var(--white2); line-height:1.4; margin-bottom:3px; }
+.news-meta { font-size:10px; color:var(--muted); display:flex; gap:8px; }
+.news-impact { font-size:10px; font-weight:700; margin-top:4px; }
+.comms-draft { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px; margin-bottom:16px; }
+.comms-draft-header { display:flex; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:12px; border-bottom:1px solid var(--border2); }
+.comms-draft-subject { font-size:13px; font-weight:700; color:var(--white); flex:1; }
+.comms-draft-body { font-size:12px; color:var(--white2); line-height:1.7; }
+.comms-draft-body p { margin-bottom:10px; }
+.factor-row { display:flex; align-items:center; gap:10px; margin-bottom:8px; font-size:12px; }
+.factor-name { width:130px; color:var(--muted); font-size:11px; }
+.factor-bar-bg { flex:1; height:8px; background:var(--slate); border-radius:4px; overflow:hidden; }
+.factor-bar-fill { height:100%; border-radius:4px; transition:width 1s ease; }
+.factor-val { width:45px; text-align:right; font-size:11px; font-weight:700; }
+.mini-table-row { display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:6px; margin-bottom:4px; background:var(--card); font-size:12px; }
+.mini-table-row:hover { background:var(--slate2); }
+.ticker { font-family:monospace; font-weight:700; color:var(--white); min-width:60px; }
+.trade-dir { padding:1px 7px; border-radius:4px; font-size:10px; font-weight:700; min-width:38px; text-align:center; }
+.trade-dir.buy { background:rgba(0,212,160,0.18); color:var(--green); }
+.trade-dir.sell { background:rgba(255,92,108,0.18); color:var(--red); }
+.macro-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.macro-card { background:var(--card); border:1px solid var(--border2); border-radius:10px; padding:14px; }
+.macro-label { font-size:10px; font-weight:700; color:var(--muted); letter-spacing:0.8px; text-transform:uppercase; margin-bottom:6px; }
+.macro-val { font-size:18px; font-weight:800; margin-bottom:2px; }
+.macro-trend { font-size:11px; }
+/* ─── ARCHITECTURE OVERLAY ────────────────────────────────── */
+.arch-overlay {
+  position:fixed; top:64px; left:0; right:0; bottom:0;
+  background:rgba(10,15,30,0.97); z-index:900;
+  display:none; flex-direction:column;
+  backdrop-filter:blur(10px);
+}
+.arch-overlay.open { display:flex; animation:fadeIn 0.3s ease; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+.arch-inner { flex:1; display:flex; gap:0; overflow:hidden; }
+.arch-diagram { flex:1; position:relative; overflow:hidden; }
+.arch-sidebar {
+  width:340px; background:var(--card); border-left:1px solid var(--border2);
+  padding:28px; overflow-y:auto;
+}
+.arch-title { font-size:22px; font-weight:800; margin-bottom:6px; }
+.arch-subtitle { font-size:13px; color:var(--muted); margin-bottom:24px; line-height:1.5; }
+.agent-detail-icon {
+  width:56px; height:56px; border-radius:14px;
+  display:flex; align-items:center; justify-content:center; font-size:24px; margin-bottom:14px;
+}
+.agent-detail-name { font-size:18px; font-weight:800; margin-bottom:4px; }
+.agent-detail-type {
+  display:inline-block; padding:3px 10px; border-radius:10px; font-size:11px; font-weight:700;
+  background:rgba(201,168,76,0.15); color:var(--gold); margin-bottom:14px;
+}
+.agent-detail-desc { font-size:13px; color:var(--muted); line-height:1.65; margin-bottom:16px; }
+.agent-detail-caps { font-size:11px; font-weight:700; color:var(--white2); margin-bottom:8px; letter-spacing:0.5px; text-transform:uppercase; }
+.agent-cap-item {
+  display:flex; align-items:flex-start; gap:8px; margin-bottom:8px;
+  font-size:12px; color:var(--muted); line-height:1.4;
+}
+.agent-cap-item::before { content:'◆'; color:var(--gold); font-size:8px; margin-top:3px; flex-shrink:0; }
+.arch-hint {
+  position:absolute; bottom:24px; left:50%; transform:translateX(-50%);
+  background:rgba(22,32,64,0.9); border:1px solid var(--border);
+  padding:10px 20px; border-radius:30px; font-size:12px; color:var(--muted);
+  white-space:nowrap;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width:4px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--slate2); border-radius:4px; }
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <div class="logo">
+    <div class="logo-mark">W</div>
+    <div class="logo-text">Wealth<span>OS</span></div>
+  </div>
+  <div class="view-toggle">
+    <button class="view-btn active" onclick="setView('client',this)">Client View</button>
+    <button class="view-btn" onclick="setView('rm',this)">RM Cockpit</button>
+  </div>
+  <div class="nav-right">
+    <div class="live-dot" title="All systems live"></div>
+    <button class="arch-btn" onclick="toggleArch()" id="arch-toggle-btn">⬡ Agent Architecture</button>
+    <div class="nav-avatar">SR</div>
+  </div>
+</nav>
+
+<div class="main">
+
+  <!-- ═══════════════════ CLIENT VIEW -->
+  <div id="client-view" class="view active">
+    <div class="client-grid">
+
+      <div class="portfolio-header">
+        <div>
+          <div class="portfolio-name">Good morning, <span>Sarah</span> ✦</div>
+          <div class="card-sub" style="margin-top:4px;">Your AI-powered wealth ecosystem is actively managing your future.</div>
+          <div class="portfolio-badge"><span>●</span> ULTRA HIGH NET WORTH · PRIVATE WEALTH</div>
+        </div>
+        <div class="portfolio-aum">
+          <div class="card-label">TOTAL PORTFOLIO VALUE</div>
+          <div class="big">$12.47M</div>
+          <div class="sub">↑ $247,000 today &nbsp;|&nbsp; ↑ 8.3% YTD</div>
+        </div>
+      </div>
+
+      <div class="stat-cards">
+        <div class="card">
+          <div class="card-label">Unrealised Gains</div>
+          <div class="card-value">$1.84M</div>
+          <div class="card-delta up">↑ 17.2% total</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Tax Alpha YTD</div>
+          <div class="card-value">$112K</div>
+          <div class="card-delta up">↑ AI Harvested</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Risk Score</div>
+          <div class="card-value">72/100</div>
+          <div class="card-delta down">↓ Recalibrated</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Goal Progress</div>
+          <div class="card-value">84%</div>
+          <div class="card-delta up">↑ On Track</div>
+        </div>
+      </div>
+
+      <!-- Donut -->
+      <div class="card donut-card">
+        <div class="card-label">Asset Allocation</div>
+        <div class="donut-wrap">
+          <svg viewBox="0 0 160 160" style="position:absolute;top:0;left:0;width:100%;height:100%;">
+            <circle cx="80" cy="80" r="62" fill="none" stroke="#1e2a4a" stroke-width="22"/>
+            <circle cx="80" cy="80" r="62" fill="none" stroke="#4a9eff" stroke-width="22" stroke-dasharray="163.7 227.0" stroke-dashoffset="0" transform="rotate(-90 80 80)"/>
+            <circle cx="80" cy="80" r="62" fill="none" stroke="#c9a84c" stroke-width="22" stroke-dasharray="109.1 281.5" stroke-dashoffset="-163.7" transform="rotate(-90 80 80)"/>
+            <circle cx="80" cy="80" r="62" fill="none" stroke="#9b6dff" stroke-width="22" stroke-dasharray="70.2 320.5" stroke-dashoffset="-272.8" transform="rotate(-90 80 80)"/>
+            <circle cx="80" cy="80" r="62" fill="none" stroke="#00d4a0" stroke-width="22" stroke-dasharray="46.8 343.8" stroke-dashoffset="-343.0" transform="rotate(-90 80 80)"/>
+          </svg>
+          <div class="donut-center"><div class="pct">42%</div><div class="lbl">EQUITIES</div></div>
+        </div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-left"><div class="legend-dot" style="background:#4a9eff"></div>Equities</div><div class="legend-pct">42%</div></div>
+          <div class="legend-item"><div class="legend-left"><div class="legend-dot" style="background:#c9a84c"></div>Fixed Income</div><div class="legend-pct">28%</div></div>
+          <div class="legend-item"><div class="legend-left"><div class="legend-dot" style="background:#9b6dff"></div>Alternatives</div><div class="legend-pct">18%</div></div>
+          <div class="legend-item"><div class="legend-left"><div class="legend-dot" style="background:#00d4a0"></div>Cash & Equiv</div><div class="legend-pct">12%</div></div>
+        </div>
+      </div>
+
+      <!-- Performance -->
+      <div class="card perf-card">
+        <div class="card-label">Portfolio Performance</div>
+        <div class="chart-tabs">
+          <span class="chart-tab active" onclick="activateTab(this)">1M</span>
+          <span class="chart-tab" onclick="activateTab(this)">3M</span>
+          <span class="chart-tab" onclick="activateTab(this)">YTD</span>
+          <span class="chart-tab" onclick="activateTab(this)">1Y</span>
+          <span class="chart-tab" onclick="activateTab(this)">3Y</span>
+        </div>
+        <div class="chart-container"><canvas id="perfChart"></canvas></div>
+      </div>
+
+      <!-- Chat -->
+      <div class="card chat-card">
+        <div class="card-label" style="display:flex;align-items:center;justify-content:space-between;">
+          <span>AI Wealth Advisor · ARIA</span>
+          <span style="color:var(--green);font-size:11px;display:flex;align-items:center;gap:4px;">
+            <span style="width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block;animation:pulse 2s infinite;"></span>Active Session
+          </span>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg ai">
+            <div class="msg-avatar">A</div>
+            <div>
+              <div class="msg-name">ARIA · AI WEALTH ADVISOR</div>
+              <div class="msg-bubble">Good morning, Sarah. I've run your daily portfolio analysis. Markets opened with tech volatility — your positions are well-hedged. I've also identified a <strong style="color:var(--gold)">$34,000 tax loss harvesting opportunity</strong> in your healthcare allocation. Shall I brief you on that first?</div>
+            </div>
+          </div>
+        </div>
+        <div class="quick-prompts">
+          <button class="qprompt" onclick="sendQuick('Tell me about my tax strategy')">Tax strategy</button>
+          <button class="qprompt" onclick="sendQuick('How is my portfolio performing?')">Performance</button>
+          <button class="qprompt" onclick="sendQuick('Review my retirement goals')">Goals review</button>
+          <button class="qprompt" onclick="sendQuick('Should I rebalance now?')">Rebalance?</button>
+        </div>
+        <div class="chat-input-row">
+          <input class="chat-input" id="chatInput" placeholder="Ask ARIA anything about your wealth..." onkeypress="if(event.key==='Enter')sendChat()">
+          <button class="chat-send" onclick="sendChat()">➤</button>
+        </div>
+      </div>
+
+      <!-- Insights -->
+      <div class="card insights-card">
+        <div class="card-label">AI-Generated Insights</div>
+        <div class="nudge"><div class="nudge-icon green">🌿</div><div><div class="nudge-title">Tax Loss Harvesting Opportunity</div><div class="nudge-desc">Healthcare ETF down 4.1% — opportunity to offset $34K in gains before year-end.</div></div><div class="nudge-tag action">ACT NOW</div></div>
+        <div class="nudge"><div class="nudge-icon amber">⚡</div><div><div class="nudge-title">Risk Profile Shift Detected</div><div class="nudge-desc">Market volatility has increased your effective risk score by 8 points.</div></div><div class="nudge-tag alert">REVIEW</div></div>
+        <div class="nudge"><div class="nudge-icon blue">🎯</div><div><div class="nudge-title">Retirement Goal: 84% Funded</div><div class="nudge-desc">At current trajectory, full funding by age 61. 4 years ahead of plan.</div></div><div class="nudge-tag info">ON TRACK</div></div>
+        <div class="nudge"><div class="nudge-icon purple">💎</div><div><div class="nudge-title">Private Equity Window Opens</div><div class="nudge-desc">Blackstone Infrastructure Partners IV — closes in 18 days. Eligibility confirmed.</div></div><div class="nudge-tag info">EXPLORE</div></div>
+      </div>
+
+      <!-- Wealth Team -->
+      <div class="card team-card">
+        <div class="card-label">Your Wealth Team</div>
+        <div class="team-grid">
+          <div class="team-member human"><div class="member-avatar human">👤</div><div class="member-name">James Rothwell</div><div class="member-role">Relationship Manager</div><div class="member-badge human">HUMAN · STRATEGIC</div><div class="member-status"><div class="status-dot"></div>Available today 2–4pm</div></div>
+          <div class="team-member ai"><div class="member-avatar ai">🤖</div><div class="member-name">ARIA</div><div class="member-role">AI Portfolio & Advisor Agent</div><div class="member-badge ai">AI · ALWAYS ON</div><div class="member-status"><div class="status-dot"></div>Monitoring 24/7</div></div>
+          <div class="team-member risk"><div class="member-avatar risk">🛡</div><div class="member-name">RiskSense</div><div class="member-role">Risk Intelligence Agent</div><div class="member-badge ai">AI · REAL-TIME</div><div class="member-status"><div class="status-dot"></div>Running 847 scenarios</div></div>
+          <div class="team-member goals"><div class="member-avatar goals">✦</div><div class="member-name">LifePath</div><div class="member-role">Life Goals & Planning Agent</div><div class="member-badge ai">AI · GOAL-DRIVEN</div><div class="member-status"><div class="status-dot"></div>Modelling 2031–2045</div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════ RM COCKPIT -->
+  <div id="rm-view" class="view">
+    <div style="padding:28px 32px;">
+      <div class="rm-header" style="margin-bottom:20px;">
+        <div class="rm-avatar">JR</div>
+        <div class="rm-info">
+          <div class="rm-name">James Rothwell · Senior Wealth Orchestrator</div>
+          <div class="rm-title">Private Banking · Ultra High Net Worth Division</div>
+          <div style="display:flex;gap:8px;margin-top:8px;"><div class="rm-tag"><span>●</span>Orchestrating 6 AI Agents</div></div>
+        </div>
+        <div class="rm-stats">
+          <div class="rm-stat"><div class="val">24</div><div class="lbl">Clients</div></div>
+          <div class="rm-stat"><div class="val">$287M</div><div class="lbl">AUM</div></div>
+          <div class="rm-stat"><div class="val">3</div><div class="lbl">Actions Today</div></div>
+          <div class="rm-stat"><div class="val">97%</div><div class="lbl">AI Coverage</div></div>
+        </div>
+      </div>
+      <div class="rm-grid">
+        <div>
+          <div class="section-title">Client Book — AI Priority Queue</div>
+          <div id="client-list"></div>
+        </div>
+        <div>
+          <div class="section-title">Agent Command Center</div>
+          <div class="agents-grid" id="agents-grid"></div>
+          <div class="rm-action-row">
+            <button class="rm-action-btn primary" onclick="reviewOutputs(this)">✓ Review Agent Outputs</button>
+            <button class="rm-action-btn secondary" onclick="alert('Connecting to Sarah Chen...\n\nARIA has prepared a briefing with:\n• Portfolio performance\n• Tax harvest recommendation\n• Goal progress update')">📞 Call Sarah Chen</button>
+            <button class="rm-action-btn secondary" onclick="approveAll(this)">⚡ Approve All Actions</button>
+          </div>
+          <div class="card" style="margin-top:16px;">
+            <div class="card-label">Your Role as Orchestrator</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px;">
+              <div style="background:var(--slate2);border-radius:10px;padding:14px;text-align:center;"><div style="font-size:24px;margin-bottom:8px;">🧠</div><div style="font-size:12px;font-weight:700;color:var(--white2);margin-bottom:4px;">Human Judgment</div><div style="font-size:11px;color:var(--muted);">Override, nuance, and ethics decisions that AI defers</div></div>
+              <div style="background:var(--slate2);border-radius:10px;padding:14px;text-align:center;"><div style="font-size:24px;margin-bottom:8px;">🤝</div><div style="font-size:12px;font-weight:700;color:var(--white2);margin-bottom:4px;">Relationship Depth</div><div style="font-size:11px;color:var(--muted);">Build trust, empathy & life context no AI can replicate</div></div>
+              <div style="background:var(--slate2);border-radius:10px;padding:14px;text-align:center;"><div style="font-size:24px;margin-bottom:8px;">🎯</div><div style="font-size:12px;font-weight:700;color:var(--white2);margin-bottom:4px;">Strategic Vision</div><div style="font-size:11px;color:var(--muted);">Set direction for AI agents and translate to client goals</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- AGENT DETAIL DRAWER -->
+<div class="agent-drawer" id="agentDrawer">
+  <div class="drawer-header" id="drawerHeader"></div>
+  <div class="drawer-tabs" id="drawerTabs"></div>
+  <div class="drawer-body" id="drawerBody"></div>
+</div>
+
+<!-- ARCHITECTURE OVERLAY -->
+<div class="arch-overlay" id="archOverlay">
+  <div class="arch-inner">
+    <div class="arch-diagram" style="position:relative;">
+      <svg id="archSvg" style="width:100%;height:100%;" viewBox="0 0 900 700" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="rgba(201,168,76,0.5)"/></marker>
+          <marker id="arr2" markerWidth="8" markerHeight="8" refX="5" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="rgba(74,158,255,0.5)"/></marker>
+          <filter id="glow"><feGaussianBlur stdDeviation="3" result="coloredBlur"/><feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+          <radialGradient id="bgGrad" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#1a2340" stop-opacity="0.3"/><stop offset="100%" stop-color="#0a0f1e" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="450" cy="350" rx="380" ry="300" fill="url(#bgGrad)"/>
+        <line x1="450" y1="100" x2="450" y2="170" stroke="rgba(201,168,76,0.6)" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+        <line x1="290" y1="255" x2="180" y2="320" stroke="rgba(74,158,255,0.4)" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="340" y1="265" x2="280" y2="330" stroke="rgba(74,158,255,0.4)" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="420" y1="270" x2="420" y2="330" stroke="rgba(74,158,255,0.4)" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="510" y1="265" x2="555" y2="330" stroke="rgba(74,158,255,0.4)" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="570" y1="255" x2="680" y2="320" stroke="rgba(74,158,255,0.4)" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="450" y1="270" x2="450" y2="490" stroke="rgba(74,158,255,0.3)" stroke-width="1.5" stroke-dasharray="4,4" marker-end="url(#arr2)"/>
+        <path d="M220,380 Q350,440 420,390" stroke="rgba(155,109,255,0.2)" stroke-width="1" fill="none"/>
+        <path d="M510,380 Q600,440 700,380" stroke="rgba(155,109,255,0.2)" stroke-width="1" fill="none"/>
+        <line x1="220" y1="395" x2="155" y2="480" stroke="rgba(74,158,255,0.2)" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="340" y1="395" x2="200" y2="480" stroke="rgba(245,166,35,0.2)" stroke-width="1" stroke-dasharray="4,4"/>
+        <line x1="450" y1="395" x2="450" y2="480" stroke="rgba(201,168,76,0.25)" stroke-width="1" stroke-dasharray="4,4"/>
+
+        <!-- RM Node -->
+        <g onclick="selectAgent('rm')" style="cursor:pointer;">
+          <rect x="350" y="30" width="200" height="70" rx="14" fill="#162040" stroke="#c9a84c" stroke-width="2" filter="url(#glow)"/>
+          <text x="450" y="58" text-anchor="middle" fill="#c9a84c" font-size="11" font-weight="700" font-family="sans-serif" letter-spacing="1">HUMAN TRUST LAYER</text>
+          <text x="450" y="76" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800" font-family="sans-serif">Relationship Manager</text>
+          <text x="450" y="92" text-anchor="middle" fill="#8892a4" font-size="10" font-family="sans-serif">Strategic Oversight · Ethics · Empathy</text>
+        </g>
+        <!-- Orchestrator -->
+        <g onclick="selectAgent('orch')" style="cursor:pointer;">
+          <rect x="310" y="175" width="280" height="80" rx="14" fill="#1a2340" stroke="#4a9eff" stroke-width="1.5"/>
+          <circle cx="340" cy="215" r="18" fill="rgba(74,158,255,0.15)"/>
+          <text x="340" y="220" text-anchor="middle" fill="#4a9eff" font-size="16" font-family="sans-serif">⬡</text>
+          <text x="390" y="205" fill="#ffffff" font-size="13" font-weight="800" font-family="sans-serif">Orchestrator Agent</text>
+          <text x="390" y="221" fill="#8892a4" font-size="10" font-family="sans-serif">Coordinates all AI agents · Routes tasks</text>
+          <text x="390" y="237" fill="#8892a4" font-size="10" font-family="sans-serif">Synthesises insights · Manages priorities</text>
+          <rect x="310" y="175" width="280" height="2" rx="1" fill="#4a9eff" opacity="0.5"/>
+        </g>
+        <!-- Portfolio -->
+        <g onclick="selectAgent('portfolio')" style="cursor:pointer;">
+          <rect x="80" y="320" width="180" height="75" rx="12" fill="#162040" stroke="rgba(74,158,255,0.4)" stroke-width="1"/>
+          <text x="110" y="345" fill="#4a9eff" font-size="14" font-family="sans-serif">📈</text>
+          <text x="130" y="345" fill="#ffffff" font-size="12" font-weight="700" font-family="sans-serif">Portfolio Optimizer</text>
+          <text x="90" y="362" fill="#8892a4" font-size="10" font-family="sans-serif">Asset allocation &amp; rebalancing</text>
+          <text x="90" y="378" fill="#8892a4" font-size="10" font-family="sans-serif">Factor analysis · Alpha generation</text>
+          <rect x="80" y="320" width="180" height="2" rx="1" fill="#4a9eff" opacity="0.5"/>
+        </g>
+        <!-- Risk -->
+        <g onclick="selectAgent('risk')" style="cursor:pointer;">
+          <rect x="280" y="320" width="170" height="75" rx="12" fill="#162040" stroke="rgba(255,92,108,0.35)" stroke-width="1"/>
+          <text x="310" y="345" fill="#ff5c6c" font-size="14" font-family="sans-serif">🛡</text>
+          <text x="330" y="345" fill="#ffffff" font-size="12" font-weight="700" font-family="sans-serif">Risk &amp; Compliance</text>
+          <text x="290" y="362" fill="#8892a4" font-size="10" font-family="sans-serif">Real-time risk scoring</text>
+          <text x="290" y="378" fill="#8892a4" font-size="10" font-family="sans-serif">Regulatory compliance checks</text>
+          <rect x="280" y="320" width="170" height="2" rx="1" fill="#ff5c6c" opacity="0.5"/>
+        </g>
+        <!-- Market -->
+        <g onclick="selectAgent('market')" style="cursor:pointer;">
+          <rect x="370" y="480" width="170" height="75" rx="12" fill="#162040" stroke="rgba(201,168,76,0.35)" stroke-width="1"/>
+          <text x="398" y="505" fill="#c9a84c" font-size="14" font-family="sans-serif">🌐</text>
+          <text x="420" y="505" fill="#ffffff" font-size="12" font-weight="700" font-family="sans-serif">Market Intel</text>
+          <text x="380" y="522" fill="#8892a4" font-size="10" font-family="sans-serif">News &amp; sentiment analysis</text>
+          <text x="380" y="538" fill="#8892a4" font-size="10" font-family="sans-serif">Macro signals · Earnings intel</text>
+          <rect x="370" y="480" width="170" height="2" rx="1" fill="#c9a84c" opacity="0.5"/>
+        </g>
+        <!-- Goals -->
+        <g onclick="selectAgent('goals')" style="cursor:pointer;">
+          <rect x="470" y="320" width="165" height="75" rx="12" fill="#162040" stroke="rgba(0,212,160,0.35)" stroke-width="1"/>
+          <text x="498" y="345" fill="#00d4a0" font-size="14" font-family="sans-serif">✦</text>
+          <text x="516" y="345" fill="#ffffff" font-size="12" font-weight="700" font-family="sans-serif">Life Goals</text>
+          <text x="480" y="362" fill="#8892a4" font-size="10" font-family="sans-serif">Retirement &amp; life planning</text>
+          <text x="480" y="378" fill="#8892a4" font-size="10" font-family="sans-serif">Goal tracking · Scenarios</text>
+          <rect x="470" y="320" width="165" height="2" rx="1" fill="#00d4a0" opacity="0.5"/>
+        </g>
+        <!-- Comms -->
+        <g onclick="selectAgent('comms')" style="cursor:pointer;">
+          <rect x="655" y="320" width="175" height="75" rx="12" fill="#162040" stroke="rgba(155,109,255,0.35)" stroke-width="1"/>
+          <text x="685" y="345" fill="#9b6dff" font-size="14" font-family="sans-serif">💬</text>
+          <text x="705" y="345" fill="#ffffff" font-size="12" font-weight="700" font-family="sans-serif">Client Comms</text>
+          <text x="665" y="362" fill="#8892a4" font-size="10" font-family="sans-serif">Insight drafting &amp; delivery</text>
+          <text x="665" y="378" fill="#8892a4" font-size="10" font-family="sans-serif">Tone &amp; personalisation layer</text>
+          <rect x="655" y="320" width="175" height="2" rx="1" fill="#9b6dff" opacity="0.5"/>
+        </g>
+        <!-- Tax -->
+        <g onclick="selectAgent('tax')" style="cursor:pointer;">
+          <rect x="80" y="480" width="260" height="75" rx="12" fill="#162040" stroke="rgba(245,166,35,0.35)" stroke-width="1"/>
+          <text x="108" y="505" fill="#f5a623" font-size="14" font-family="sans-serif">⚡</text>
+          <text x="128" y="505" fill="#ffffff" font-size="12" font-weight="700" font-family="sans-serif">Tax Optimization</text>
+          <text x="90" y="522" fill="#8892a4" font-size="10" font-family="sans-serif">Loss harvesting · CGT management</text>
+          <text x="90" y="538" fill="#8892a4" font-size="10" font-family="sans-serif">Wrapper optimization · Estate planning</text>
+          <rect x="80" y="480" width="260" height="2" rx="1" fill="#f5a623" opacity="0.5"/>
+        </g>
+        <circle cx="450" cy="215" r="130" fill="none" stroke="rgba(74,158,255,0.06)" stroke-width="1">
+          <animate attributeName="r" from="100" to="200" dur="4s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" from="0.3" to="0" dur="4s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+      <div class="arch-hint">Click any node to explore its role</div>
+    </div>
+    <div class="arch-sidebar">
+      <div class="arch-title">Agent Architecture</div>
+      <div class="arch-subtitle">A multi-agent system where AI handles complexity at scale — and the human RM provides trust, judgment, and relationship depth.</div>
+      <div id="arch-content">
+        <div style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:20px;">This architecture enables <strong style="color:var(--white2)">real-time, personalised wealth management</strong> at a scale impossible for humans alone.</div>
+        <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;">All Agents</div>
+        <div id="agent-list-summary"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Agent drawer content ──────────────────────────────────────────────────────
+const drawerContent = {
+  portfolio: {
+    icon:'📈', color:'#4a9eff', bg:'rgba(74,158,255,0.15)',
+    name:'Portfolio Optimizer', subtitle:'Last run: 4 min ago · 24 portfolios · 3,847 trades simulated',
+    tabs:['Rebalancing Queue','Factor Analysis','Trade Execution','Attribution'],
+    render(tab) {
+      if(tab===0) return `
+        <div class="d-metric-grid">
+          <div class="d-metric"><div class="d-metric-label">Portfolios Analysed</div><div class="d-metric-val blue">24</div><div class="d-metric-sub">All clients</div></div>
+          <div class="d-metric"><div class="d-metric-label">Actions Flagged</div><div class="d-metric-val gold">7</div><div class="d-metric-sub">Need RM review</div></div>
+          <div class="d-metric"><div class="d-metric-label">Avg Drift</div><div class="d-metric-val">3.8%</div><div class="d-metric-sub">From target alloc</div></div>
+          <div class="d-metric"><div class="d-metric-label">Est. Alpha</div><div class="d-metric-val green">+41bps</div><div class="d-metric-sub">Post-rebalance</div></div>
+        </div>
+        <div class="d-section">
+          <div class="d-section-title">Priority Rebalancing Actions</div>
+          <table class="d-table"><thead><tr><th>Client</th><th>Action</th><th>Current</th><th>Target</th><th>Size</th><th>Tax Impact</th><th>Status</th></tr></thead><tbody>
+            <tr><td><strong>Sarah Chen</strong></td><td>Trim US Equities</td><td>47%</td><td>42%</td><td>$580K</td><td style="color:var(--amber)">-$12.4K CGT</td><td><span class="badge amber">Pending RM</span></td></tr>
+            <tr><td><strong>Sarah Chen</strong></td><td>Add IG Corp Bonds</td><td>23%</td><td>28%</td><td>$580K</td><td style="color:var(--green)">Tax neutral</td><td><span class="badge amber">Pending RM</span></td></tr>
+            <tr><td><strong>Priya Sharma</strong></td><td>Reduce EM Equity</td><td>31%</td><td>25%</td><td>$1.3M</td><td style="color:var(--red)">-$28.1K CGT</td><td><span class="badge red">Urgent</span></td></tr>
+            <tr><td><strong>Priya Sharma</strong></td><td>Add Infrastructure</td><td>4%</td><td>10%</td><td>$1.3M</td><td style="color:var(--green)">Tax neutral</td><td><span class="badge red">Urgent</span></td></tr>
+            <tr><td><strong>Kenji Tanaka</strong></td><td>Rebalance to target</td><td>Mixed</td><td>Policy</td><td>$240K</td><td style="color:var(--green)">+$8.2K harvest</td><td><span class="badge green">Approved</span></td></tr>
+            <tr><td><strong>Marcus Webb</strong></td><td>Raise cash pre-exit</td><td>6%</td><td>18%</td><td>$984K</td><td style="color:var(--amber)">Staging required</td><td><span class="badge blue">In Review</span></td></tr>
+            <tr><td><strong>Elena Vasquez</strong></td><td>Reduce single-stock</td><td>22%</td><td>10%</td><td>$3.7M</td><td style="color:var(--red)">-$94K CGT</td><td><span class="badge amber">Pending RM</span></td></tr>
+          </tbody></table>
+        </div>`;
+      if(tab===1) return `
+        <div class="d-section">
+          <div class="d-section-title">Factor Exposure — Sarah Chen Portfolio</div>
+          <div style="margin-bottom:20px;">
+            ${[
+              {name:'Quality',val:0.72,color:'#4a9eff',label:'+0.72'},
+              {name:'Momentum',val:0.61,color:'#c9a84c',label:'+0.61'},
+              {name:'Low Volatility',val:0.55,color:'#00d4a0',label:'+0.55'},
+              {name:'Value',val:0.28,color:'#9b6dff',label:'+0.28'},
+              {name:'Size (small)',val:0.12,color:'#8892a4',label:'+0.12'},
+              {name:'Leverage',val:-0.08,color:'#ff5c6c',label:'-0.08'},
+            ].map(f=>`<div class="factor-row">
+              <div class="factor-name">${f.name}</div>
+              <div class="factor-bar-bg"><div class="factor-bar-fill" style="width:${Math.abs(f.val)*100}%;background:${f.color}"></div></div>
+              <div class="factor-val" style="color:${f.color}">${f.label}</div>
+            </div>`).join('')}
+          </div>
+          <div style="background:rgba(74,158,255,0.08);border:1px solid rgba(74,158,255,0.2);border-radius:10px;padding:14px;font-size:12px;color:var(--white2);line-height:1.6;">
+            <strong style="color:var(--blue)">AI Assessment:</strong> Portfolio has strong quality and momentum tilt. Low volatility loading supports the client's revised risk profile (72/100). Recommend a modest value tilt increase from 0.28 → 0.40 to improve diversification and reduce valuation risk in the current late-cycle environment.
+          </div>
+        </div>
+        <div class="d-section">
+          <div class="d-section-title">Sector Concentration</div>
+          <table class="d-table"><thead><tr><th>Sector</th><th>Portfolio</th><th>Benchmark</th><th>Active Weight</th><th>Signal</th></tr></thead><tbody>
+            <tr><td>Technology</td><td>28.4%</td><td>22.1%</td><td style="color:var(--amber)">+6.3%</td><td><span class="badge amber">Overweight</span></td></tr>
+            <tr><td>Financials</td><td>14.2%</td><td>15.8%</td><td style="color:var(--muted)">-1.6%</td><td><span class="badge green">Neutral</span></td></tr>
+            <tr><td>Healthcare</td><td>7.1%</td><td>11.4%</td><td style="color:var(--blue)">-4.3%</td><td><span class="badge blue">Underweight</span></td></tr>
+            <tr><td>Energy</td><td>3.2%</td><td>5.1%</td><td style="color:var(--blue)">-1.9%</td><td><span class="badge blue">Underweight</span></td></tr>
+            <tr><td>Alternatives</td><td>18.0%</td><td>0%</td><td style="color:var(--gold)">+18.0%</td><td><span class="badge gold">Strategic OW</span></td></tr>
+          </tbody></table>
+        </div>`;
+      if(tab===2) return `
+        <div class="d-section">
+          <div class="d-section-title">Pending Trade Queue — Awaiting RM Approval</div>
+          ${[
+            {ticker:'NVDA',dir:'sell',qty:'1,240 shares',value:'$634K',rationale:'Tech overweight reduction; partial harvest offset',impact:'+38bps drift correction'},
+            {ticker:'MSFT',dir:'sell',qty:'820 shares',value:'$310K',rationale:'Trim momentum concentration pre-earnings',impact:'+22bps factor rebalance'},
+            {ticker:'LQD',dir:'buy',qty:'4,200 units',value:'$476K',rationale:'IG Corp rotation; duration target 4.8yr',impact:'+Fixed income to 26%'},
+            {ticker:'EMB',dir:'buy',qty:'2,100 units',value:'$198K',rationale:'EM Debt diversification; yield pickup 180bps',impact:'+EM debt exposure 3%'},
+            {ticker:'XLVH',dir:'sell',qty:'3,600 shares',value:'$34.2K',rationale:'Tax loss harvest; replace with IBB in 31 days',impact:'-$34.2K taxable gain offset'},
+            {ticker:'BX Infra IV',dir:'buy',qty:'Allocation',value:'$250K',rationale:'Private markets; 18-day window closing',impact:'+Alts allocation 2%'},
+          ].map(t=>`<div class="mini-table-row">
+            <span class="ticker">${t.ticker}</span>
+            <span class="trade-dir ${t.dir}">${t.dir.toUpperCase()}</span>
+            <span style="color:var(--muted);font-size:11px;flex:1">${t.qty} &nbsp;·&nbsp; ${t.value}</span>
+            <span style="font-size:10px;color:var(--green)">${t.impact}</span>
+          </div>
+          <div style="font-size:10px;color:var(--muted);padding:0 10px 8px;font-style:italic">${t.rationale}</div>`).join('')}
+        </div>`;
+      if(tab===3) return `
+        <div class="d-metric-grid">
+          <div class="d-metric"><div class="d-metric-label">YTD Return</div><div class="d-metric-val green">+8.3%</div><div class="d-metric-sub">vs +5.7% benchmark</div></div>
+          <div class="d-metric"><div class="d-metric-label">Alpha Generated</div><div class="d-metric-val gold">+260bps</div><div class="d-metric-sub">Active management</div></div>
+          <div class="d-metric"><div class="d-metric-label">Information Ratio</div><div class="d-metric-val blue">1.42</div><div class="d-metric-sub">Top quartile</div></div>
+          <div class="d-metric"><div class="d-metric-label">Tracking Error</div><div class="d-metric-val">3.8%</div><div class="d-metric-sub">Within mandate</div></div>
+        </div>
+        <div class="d-section">
+          <div class="d-section-title">Return Attribution YTD</div>
+          <table class="d-table"><thead><tr><th>Source</th><th>Contribution</th><th>Detail</th></tr></thead><tbody>
+            <tr><td>US Technology overweight</td><td style="color:var(--green)">+3.2%</td><td style="color:var(--muted)">NVDA +184%, MSFT +24%</td></tr>
+            <tr><td>Private Equity co-invest</td><td style="color:var(--green)">+1.8%</td><td style="color:var(--muted)">3 realisations YTD</td></tr>
+            <tr><td>Hedged Fixed Income</td><td style="color:var(--green)">+0.9%</td><td style="color:var(--muted)">Duration + carry</td></tr>
+            <tr><td>Tax Alpha (harvesting)</td><td style="color:var(--green)">+0.7%</td><td style="color:var(--muted)">$112K saved</td></tr>
+            <tr><td>FX management</td><td style="color:var(--green)">+0.4%</td><td style="color:var(--muted)">USD/GBP hedging</td></tr>
+            <tr><td>Healthcare underweight</td><td style="color:var(--red)">-0.6%</td><td style="color:var(--muted)">Sector weakness</td></tr>
+            <tr><td>Cash drag</td><td style="color:var(--red)">-0.1%</td><td style="color:var(--muted)">Elevated cash 12%</td></tr>
+            <tr><td><strong>Total Active Return</strong></td><td style="color:var(--green)"><strong>+6.3%</strong></td><td style="color:var(--muted)">Net of fees</td></tr>
+          </tbody></table>
+        </div>`;
+    }
+  },
+
+  risk: {
+    icon:'🛡', color:'#ff5c6c', bg:'rgba(255,92,108,0.15)',
+    name:'Risk & Compliance', subtitle:'Monitoring 24 portfolios · 12 risk dimensions · Real-time',
+    tabs:['Risk Dashboard','Stress Tests','Compliance','Concentration'],
+    render(tab) {
+      if(tab===0) return `
+        <div class="d-metric-grid">
+          <div class="d-metric"><div class="d-metric-label">Portfolio VaR (95%)</div><div class="d-metric-val red">$186K</div><div class="d-metric-sub">1-day, 95% confidence</div></div>
+          <div class="d-metric"><div class="d-metric-label">CVaR (99%)</div><div class="d-metric-val red">$312K</div><div class="d-metric-sub">Expected shortfall</div></div>
+          <div class="d-metric"><div class="d-metric-label">Portfolio Beta</div><div class="d-metric-val gold">0.78</div><div class="d-metric-sub">vs MSCI World</div></div>
+          <div class="d-metric"><div class="d-metric-label">Sharpe Ratio</div><div class="d-metric-val green">1.42</div><div class="d-metric-sub">Rolling 12-month</div></div>
+        </div>
+        <div class="d-metric-grid">
+          <div class="d-metric"><div class="d-metric-label">Sortino Ratio</div><div class="d-metric-val green">1.87</div><div class="d-metric-sub">Downside adjusted</div></div>
+          <div class="d-metric"><div class="d-metric-label">Max Drawdown</div><div class="d-metric-val red">-9.2%</div><div class="d-metric-sub">Rolling 3-year</div></div>
+          <div class="d-metric"><div class="d-metric-label">Volatility (ann.)</div><div class="d-metric-val">9.2%</div><div class="d-metric-sub">Below 12% mandate</div></div>
+          <div class="d-metric"><div class="d-metric-label">Risk Score</div><div class="d-metric-val gold">72 / 100</div><div class="d-metric-sub">↑ 8pts this month</div></div>
+        </div>
+        <div class="d-section">
+          <div class="d-section-title">Risk Dimension Breakdown</div>
+          ${[
+            {dim:'Market Risk',score:68,max:100,color:'#f5a623',note:'Elevated equity beta in tech'},
+            {dim:'Concentration Risk',score:74,max:100,color:'#ff5c6c',note:'Single stock NVDA = 5.1% of portfolio'},
+            {dim:'Liquidity Risk',score:42,max:100,color:'#00d4a0',note:'12% PE/Alts — standard for UHNW'},
+            {dim:'Credit Risk',score:28,max:100,color:'#4a9eff',note:'IG-only fixed income exposure'},
+            {dim:'Currency Risk',score:55,max:100,color:'#c9a84c',note:'41% non-GBP; partially hedged'},
+            {dim:'Interest Rate Risk',score:38,max:100,color:'#9b6dff',note:'Duration 4.8yr; within tolerance'},
+          ].map(r=>`<div style="margin-bottom:12px;">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+              <span style="color:var(--white2);font-weight:600">${r.dim}</span>
+              <span style="color:${r.color};font-weight:700">${r.score}/100</span>
+            </div>
+            <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${r.score}%;background:${r.color}"></div></div>
+            <div style="font-size:10px;color:var(--muted);margin-top:3px;">${r.note}</div>
+          </div>`).join('')}
+        </div>`;
+      if(tab===1) return `
+        <div style="background:rgba(255,92,108,0.08);border:1px solid rgba(255,92,108,0.2);border-radius:10px;padding:14px;margin-bottom:20px;font-size:12px;line-height:1.6;color:var(--white2);">
+          <strong style="color:var(--red)">Risk Intelligence:</strong> Current portfolio shows resilience across most stress scenarios. The primary vulnerability is a severe technology correction — NVDA position (5.1% of portfolio) would contribute -4.2% in a 40% tech drawdown. Recommend RM discusses position sizing with Sarah Chen.
+        </div>
+        <div class="d-section">
+          <div class="d-section-title">Macro Stress Scenarios</div>
+          ${[
+            {scenario:'2008 Global Financial Crisis',impact:'-28.4%',val:'-$3.54M',recovery:'14 months',color:'#ff5c6c'},
+            {scenario:'COVID-19 Crash (Feb–Mar 2020)',impact:'-18.7%',val:'-$2.33M',recovery:'5 months',color:'#ff9966'},
+            {scenario:'2022 Rate Shock',impact:'-14.2%',val:'-$1.77M',recovery:'8 months',color:'#f5a623'},
+            {scenario:'Tech Correction -40%',impact:'-11.3%',val:'-$1.41M',recovery:'Est. 9–12 months',color:'#f5a623'},
+            {scenario:'Stagflation (1970s analogue)',impact:'-8.9%',val:'-$1.11M',recovery:'Est. 18 months',color:'#c9a84c'},
+            {scenario:'Soft Landing (base case)',impact:'+4.2%',val:'+$524K',recovery:'N/A',color:'#00d4a0'},
+          ].map(s=>`<div class="stress-item">
+            <div style="width:10px;height:10px;border-radius:2px;background:${s.color};flex-shrink:0"></div>
+            <div class="stress-scenario">${s.scenario}</div>
+            <div>
+              <div class="stress-impact" style="color:${s.color}">${s.impact} &nbsp;<span style="color:var(--muted);font-size:11px;font-weight:400">(${s.val})</span></div>
+              <div class="stress-recovery">Recovery: ${s.recovery}</div>
+            </div>
+          </div>`).join('')}
+        </div>`;
+      if(tab===2) return `
+        <div class="d-section">
+          <div class="d-section-title">Compliance Status — All 24 Clients</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px;">
+            <div style="background:rgba(0,212,160,0.08);border:1px solid rgba(0,212,160,0.2);border-radius:8px;padding:12px;text-align:center;">
+              <div style="font-size:22px;font-weight:800;color:var(--green)">21</div>
+              <div style="font-size:11px;color:var(--muted)">Fully Compliant</div>
+            </div>
+            <div style="background:rgba(245,166,35,0.08);border:1px solid rgba(245,166,35,0.2);border-radius:8px;padding:12px;text-align:center;">
+              <div style="font-size:22px;font-weight:800;color:var(--amber)">2</div>
+              <div style="font-size:11px;color:var(--muted)">Minor Flags</div>
+            </div>
+            <div style="background:rgba(255,92,108,0.08);border:1px solid rgba(255,92,108,0.2);border-radius:8px;padding:12px;text-align:center;">
+              <div style="font-size:22px;font-weight:800;color:var(--red)">1</div>
+              <div style="font-size:11px;color:var(--muted)">Needs Action</div>
+            </div>
+          </div>
+          ${[
+            {icon:'🔴',rule:'Suitability Breach — Priya Sharma',detail:'PE allocation (28%) exceeds agreed 25% max in IPS. Pre-trade block triggered on next allocation. RM must update IPS or reduce exposure.',status:'red',badge:'Action Required'},
+            {icon:'🟡',rule:'Risk Profile Drift — Sarah Chen',detail:'Effective risk score 72 vs. documented 64. Score elevated by NVDA concentration and tech beta. IPS review recommended within 30 days.',status:'amber',badge:'Review Needed'},
+            {icon:'🟡',rule:'Annual Review Overdue — Elena Vasquez',detail:'Suitability review last completed 14 months ago. MiFID II requires annual update. RM to schedule call.',status:'amber',badge:'Overdue'},
+            {icon:'🟢',rule:'MiFID II Reporting — All Clients',detail:'Q1 2030 transaction reports filed automatically. 847 transactions across book. No exceptions.',status:'green',badge:'Complete'},
+            {icon:'🟢',rule:'FATCA / CRS Declarations',detail:'All 24 clients current. Next renewal: December 2030. Automated reminders set.',status:'green',badge:'Current'},
+            {icon:'🟢',rule:'Pre-Trade Compliance Checks',detail:'All 47 trades in queue passed compliance screening. No restricted securities or sanction list matches.',status:'green',badge:'All Clear'},
+          ].map(c=>`<div class="compliance-item">
+            <div class="compliance-icon">${c.icon}</div>
+            <div style="flex:1">
+              <div class="compliance-rule">${c.rule}</div>
+              <div class="compliance-detail">${c.detail}</div>
+            </div>
+            <span class="badge ${c.status==='red'?'red':c.status==='amber'?'amber':'green'}">${c.badge}</span>
+          </div>`).join('')}
+        </div>`;
+      if(tab===3) return `
+        <div class="d-section">
+          <div class="d-section-title">Top Holdings — Concentration Analysis (Sarah Chen)</div>
+          <table class="d-table"><thead><tr><th>Position</th><th>Asset Class</th><th>Value</th><th>% Portfolio</th><th>Flag</th></tr></thead><tbody>
+            ${[
+              ['NVDA US Equity','Equities','$636K','5.1%','amber','Approaching limit'],
+              ['Blackstone PE Co-Inv','Private Equity','$498K','4.0%','green','Within mandate'],
+              ['MSFT US Equity','Equities','$424K','3.4%','green','Within mandate'],
+              ['AAPL US Equity','Equities','$387K','3.1%','green','Within mandate'],
+              ['Vanguard FTSE All-World','Equities','$1.24M','9.9%','green','Diversified ETF'],
+              ['iShares IG Corp Bond','Fixed Income','$932K','7.5%','green','Within mandate'],
+              ['Absolute Return Fund','Alternatives','$748K','6.0%','green','Hedge fund, accredited'],
+              ['Cash & MMF','Cash','$1.50M','12.0%','amber','Above 10% target'],
+            ].map(r=>`<tr><td><strong>${r[0]}</strong></td><td style="color:var(--muted)">${r[1]}</td><td>${r[2]}</td><td style="font-weight:700">${r[3]}</td><td><span class="badge ${r[4]}">${r[5]}</span></td></tr>`).join('')}
+          </tbody></table>
+        </div>`;
+    }
+  },
+
+  goals: {
+    icon:'✦', color:'#00d4a0', bg:'rgba(0,212,160,0.15)',
+    name:'Life Goals & Planning', subtitle:'Sarah Chen · 6 active goals · Monte Carlo: 10,000 simulations',
+    tabs:['Goal Dashboard','Retirement Plan','Life Events','Projections'],
+    render(tab) {
+      if(tab===0) return `
+        <div style="background:rgba(0,212,160,0.08);border:1px solid rgba(0,212,160,0.2);border-radius:10px;padding:14px;margin-bottom:20px;font-size:12px;line-height:1.6;color:var(--white2);">
+          <strong style="color:var(--green)">LifePath Assessment:</strong> Sarah is in an exceptionally strong position. All six goals are fundable under our base-case projection. The retirement goal is 4 years ahead of her original IPS timeline. Primary risk: Tuscany property goal requires consistent 3% allocation increase to maintain trajectory.
+        </div>
+        ${[
+          {icon:'🎯',name:'Retirement at Age 60',target:'£8,000,000',funded:'84%',prob:'91%',eta:'Age 56 (4yrs early)',color:'#00d4a0',status:'green'},
+          {icon:'🏠',name:'Tuscany Holiday Property',target:'€2,100,000',funded:'61%',prob:'74%',eta:'Target 2033',color:'#4a9eff',status:'blue'},
+          {icon:'🎓',name:"Children's Education Fund",target:'£450,000',funded:'100%',prob:'100%',eta:'Fully funded',color:'#00d4a0',status:'green'},
+          {icon:'💝',name:'Philanthropic Foundation',target:'£2,000,000',funded:'38%',prob:'88%',eta:'Target 2031',color:'#9b6dff',status:'purple'},
+          {icon:'🚀',name:'Angel Investment Portfolio',target:'£500,000',funded:'64%',prob:'95%',eta:'Target 2027',color:'#c9a84c',status:'gold'},
+          {icon:'🏛',name:'Estate / Legacy Planning',target:'£15,000,000',funded:'83%',prob:'79%',eta:'Rolling target',color:'#f5a623',status:'amber'},
+        ].map(g=>`<div class="goal-row">
+          <div class="goal-row-top">
+            <div class="goal-row-icon">${g.icon}</div>
+            <div style="flex:1">
+              <div class="goal-row-name">${g.name}</div>
+              <div class="progress-bar-wrap" style="margin-top:6px;">
+                <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:${g.funded};background:${g.color}"></div></div>
+                <span style="font-size:11px;font-weight:700;color:${g.color};white-space:nowrap">${g.funded}</span>
+              </div>
+            </div>
+            <span class="badge ${g.status}" style="margin-left:8px;">${g.prob} probability</span>
+          </div>
+          <div class="goal-row-meta">
+            <span>Target: <strong>${g.target}</strong></span>
+            <span>Timeline: <strong>${g.eta}</strong></span>
+          </div>
+        </div>`).join('')}`;
+      if(tab===1) return `
+        <div class="d-metric-grid">
+          <div class="d-metric"><div class="d-metric-label">Current Wealth</div><div class="d-metric-val">£9.8M</div><div class="d-metric-sub">All assets inc. property</div></div>
+          <div class="d-metric"><div class="d-metric-label">Retirement Target</div><div class="d-metric-val gold">£8.0M</div><div class="d-metric-sub">Investable assets at 60</div></div>
+          <div class="d-metric"><div class="d-metric-label">Projected Age 60</div><div class="d-metric-val green">£13.4M</div><div class="d-metric-sub">Base case scenario</div></div>
+          <div class="d-metric"><div class="d-metric-label">Surplus (base)</div><div class="d-metric-val green">+£5.4M</div><div class="d-metric-sub">Above target</div></div>
+        </div>
+        <div class="d-section">
+          <div class="d-section-title">Monte Carlo Outcomes at Age 60 (10,000 simulations)</div>
+          ${[
+            {label:'Bear Case (10th percentile)',val:'£6.2M',vs:'Below target',color:'#ff5c6c',prob:'10%'},
+            {label:'Conservative (25th percentile)',val:'£8.9M',vs:'Above target',color:'#f5a623',prob:'25%'},
+            {label:'Base Case (50th percentile)',val:'£13.4M',vs:'+£5.4M surplus',color:'#00d4a0',prob:'50%'},
+            {label:'Optimistic (75th percentile)',val:'£18.7M',vs:'+£10.7M surplus',color:'#4a9eff',prob:'75%'},
+            {label:'Bull Case (90th percentile)',val:'£24.1M',vs:'+£16.1M surplus',color:'#9b6dff',prob:'90%'},
+          ].map(r=>`<div style="display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--card);border-radius:8px;margin-bottom:6px;">
+            <div style="width:10px;height:10px;border-radius:50%;background:${r.color};flex-shrink:0"></div>
+            <div style="flex:1;font-size:12px;color:var(--white2)">${r.label}</div>
+            <div style="font-size:13px;font-weight:800;color:${r.color}">${r.val}</div>
+            <div style="font-size:11px;color:var(--muted);min-width:100px;text-align:right">${r.vs}</div>
+          </div>`).join('')}
+        </div>
+        <div class="d-section">
+          <div class="d-section-title">Retirement Income Modelling</div>
+          <table class="d-table"><thead><tr><th>Income Source</th><th>Annual Amount</th><th>Start Age</th><th>Notes</th></tr></thead><tbody>
+            <tr><td>Portfolio Drawdown (3.5%)</td><td style="color:var(--green)">£280,000</td><td>60</td><td style="color:var(--muted)">Sustainable withdrawal rate</td></tr>
+            <tr><td>State Pension</td><td style="color:var(--green)">£11,500</td><td>67</td><td style="color:var(--muted)">Full entitlement</td></tr>
+            <tr><td>Buy-to-Let Rental Income</td><td style="color:var(--green)">£48,000</td><td>Now</td><td style="color:var(--muted)">Net of mortgage/costs</td></tr>
+            <tr><td>Dividends (non-portfolio)</td><td style="color:var(--green)">£22,000</td><td>Now</td><td style="color:var(--muted)">Holdings in company</td></tr>
+            <tr><td><strong>Total at Retirement</strong></td><td style="color:var(--gold)"><strong>£361,500</strong></td><td>60</td><td style="color:var(--muted)">Before tax</td></tr>
+          </tbody></table>
+        </div>`;
+      if(tab===2) return `
+        <div class="d-section">
+          <div class="d-section-title">Life Event Calendar — Next 10 Years</div>
+          ${[
+            {year:2025,age:42,event:'Annual IPS Review',type:'admin',icon:'📋',impact:'Routine',action:'James to schedule Q2'},
+            {year:2026,age:43,event:'Eldest child university (3 years)',type:'education',icon:'🎓',impact:'£45K/yr drawdown from Education Fund',action:'Education fund sufficient — no action needed'},
+            {year:2027,age:44,event:'Angel portfolio target reached',type:'goal',icon:'🚀',impact:'£500K milestone. Redeploy or expand',action:'LifePath to model redeployment options'},
+            {year:2028,age:45,event:'Potential business exit (tech startup stake)',type:'tax',icon:'💼',impact:'Est. £800K–£2.1M gain. CGT planning critical',action:'Tax Agent pre-flagged. EIS/SEIS relief modelling needed'},
+            {year:2029,age:46,event:'Second child university',type:'education',icon:'🎓',impact:'£45K/yr from Education Fund',action:'Fund still sufficient post-first child'},
+            {year:2030,age:47,event:'Mortgage renewal (primary residence)',type:'property',icon:'🏡',impact:'£1.2M balance. Rate risk at renewal',action:'Portfolio Optimizer flagged cash requirement'},
+            {year:2031,age:48,event:'Philanthropic Foundation target',type:'goal',icon:'💝',impact:'£2M milestone. Foundation establishment',action:'Legal & IHT planning initiated — refer to estate solicitor'},
+            {year:2033,age:50,event:'Tuscany property acquisition target',type:'goal',icon:'🏠',impact:'€2.1M purchase. Currency & liquidity event',action:'FX hedging required 12 months prior'},
+          ].map(e=>`<div style="display:flex;gap:14px;padding:12px;background:var(--card);border-radius:8px;margin-bottom:8px;border-left:3px solid ${e.type==='goal'?'var(--green)':e.type==='tax'?'var(--amber)':e.type==='education'?'var(--blue)':'var(--border)'};">
+            <div style="text-align:center;flex-shrink:0;width:44px;">
+              <div style="font-size:18px">${e.icon}</div>
+              <div style="font-size:10px;color:var(--gold);font-weight:700">${e.year}</div>
+              <div style="font-size:9px;color:var(--muted)">Age ${e.age}</div>
+            </div>
+            <div style="flex:1">
+              <div style="font-size:12px;font-weight:700;color:var(--white2)">${e.event}</div>
+              <div style="font-size:11px;color:var(--muted);margin-top:3px">${e.impact}</div>
+              <div style="font-size:11px;color:var(--green);margin-top:3px">→ ${e.action}</div>
+            </div>
+          </div>`).join('')}
+        </div>`;
+      if(tab===3) return `
+        <div class="d-section">
+          <div class="d-section-title">Wealth Trajectory — Base Case Projection</div>
+          <svg viewBox="0 0 680 200" style="width:100%;height:200px;display:block;">
+            <defs>
+              <linearGradient id="wealthGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#00d4a0" stop-opacity="0.3"/>
+                <stop offset="100%" stop-color="#00d4a0" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Grid lines -->
+            <line x1="0" y1="20" x2="680" y2="20" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <line x1="0" y1="60" x2="680" y2="60" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <line x1="0" y1="100" x2="680" y2="100" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <line x1="0" y1="140" x2="680" y2="140" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+            <!-- Target line £8M (y=130.8) -->
+            <line x1="20" y1="130" x2="660" y2="130" stroke="rgba(201,168,76,0.4)" stroke-width="1.5" stroke-dasharray="6,4"/>
+            <text x="22" y="126" fill="rgba(201,168,76,0.7)" font-size="9" font-family="sans-serif">Retirement Target £8M</text>
+            <!-- Fill area -->
+            <polygon points="20,120 111,113 203,105 294,97 386,86 477,75 569,61 660,32 660,180 20,180" fill="url(#wealthGrad)"/>
+            <!-- Main line -->
+            <polyline points="20,120 111,113 203,105 294,97 386,86 477,75 569,61 660,32" fill="none" stroke="#00d4a0" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Data points -->
+            <circle cx="20" cy="120" r="3.5" fill="#00d4a0"/>
+            <circle cx="111" cy="113" r="3.5" fill="#00d4a0"/>
+            <circle cx="203" cy="105" r="3.5" fill="#00d4a0"/>
+            <circle cx="294" cy="97" r="3.5" fill="#00d4a0"/>
+            <circle cx="386" cy="86" r="3.5" fill="#00d4a0"/>
+            <circle cx="477" cy="75" r="3.5" fill="#00d4a0"/>
+            <circle cx="569" cy="61" r="3.5" fill="#00d4a0"/>
+            <circle cx="660" cy="32" r="3.5" fill="#00d4a0"/>
+            <!-- Value labels -->
+            <text x="8" y="116" fill="rgba(0,212,160,0.8)" font-size="8" font-family="sans-serif">£9.8M</text>
+            <text x="638" y="28" fill="rgba(0,212,160,0.8)" font-size="8" font-family="sans-serif">£24.1M</text>
+            <!-- Year labels -->
+            <text x="10" y="196" fill="rgba(136,146,164,0.7)" font-size="9" font-family="sans-serif">2025</text>
+            <text x="100" y="196" fill="rgba(136,146,164,0.7)" font-size="9" font-family="sans-serif">2027</text>
+            <text x="192" y="196" fill="rgba(136,146,164,0.7)" font-size="9" font-family="sans-serif">2029</text>
+            <text x="284" y="196" fill="rgba(136,146,164,0.7)" font-size="9" font-family="sans-serif">2031</text>
+            <text x="375" y="196" fill="rgba(136,146,164,0.7)" font-size="9" font-family="sans-serif">2033</text>
+            <text x="466" y="196" fill="rgba(136,146,164,0.7)" font-size="9" font-family="sans-serif">2035</text>
+            <text x="558" y="196" fill="rgba(136,146,164,0.7)" font-size="9" font-family="sans-serif">2037</text>
+            <text x="648" y="196" fill="rgba(136,146,164,0.7)" font-size="9" font-family="sans-serif">2040</text>
+            <!-- Legend -->
+            <line x1="22" y1="12" x2="38" y2="12" stroke="#00d4a0" stroke-width="2"/>
+            <text x="42" y="16" fill="rgba(0,212,160,0.8)" font-size="9" font-family="sans-serif">Projected Wealth</text>
+          </svg>
+        </div>
+        <div class="d-section">
+          <div class="d-section-title">Sensitivity Analysis — What Changes the Outcome?</div>
+          <table class="d-table"><thead><tr><th>Variable</th><th>Base</th><th>Downside</th><th>Upside</th><th>Impact</th></tr></thead><tbody>
+            <tr><td>Portfolio Return</td><td>7.5% p.a.</td><td>5.0%</td><td>10.0%</td><td style="color:var(--amber)">High sensitivity</td></tr>
+            <tr><td>Annual Savings Rate</td><td>£120K/yr</td><td>£60K</td><td>£180K</td><td style="color:var(--amber)">High sensitivity</td></tr>
+            <tr><td>Retirement Age</td><td>60</td><td>57</td><td>65</td><td style="color:var(--green)">Moderate</td></tr>
+            <tr><td>Inflation</td><td>2.5%</td><td>4.5%</td><td>1.5%</td><td style="color:var(--green)">Moderate</td></tr>
+            <tr><td>Business Exit (2028)</td><td>£1.2M net</td><td>£0</td><td>£2.1M</td><td style="color:var(--blue)">Upside optionality</td></tr>
+          </tbody></table>
+        </div>`;
+    }
+  },
+
+  comms: {
+    icon:'💬', color:'#9b6dff', bg:'rgba(155,109,255,0.15)',
+    name:'Client Communications', subtitle:'Sarah Chen · 3 drafts ready for RM review · Personalisation score: 94/100',
+    tabs:['Drafts Ready','Client Profile','Nudge Engine','Meeting Prep'],
+    render(tab) {
+      if(tab===0) return `
+        <div style="background:rgba(155,109,255,0.08);border:1px solid rgba(155,109,255,0.2);border-radius:10px;padding:14px;margin-bottom:20px;font-size:12px;line-height:1.6;">
+          <strong style="color:var(--purple)">Comms Agent Note:</strong> 3 outbound communications drafted and awaiting RM review. Tone calibrated to Sarah's preference profile: <em>data-forward, concise, action-oriented</em>. Estimated read time: 90 seconds per item.
+        </div>
+        <div class="comms-draft">
+          <div class="comms-draft-header">
+            <span style="font-size:16px">📧</span>
+            <div style="flex:1">
+              <div class="comms-draft-subject">March Portfolio Update — Sarah Chen</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:2px;">Channel: Email · Draft · Est. read 75 sec</div>
+            </div>
+            <span class="badge amber">RM Review</span>
+          </div>
+          <div class="comms-draft-body">
+            <p><strong style="color:var(--white)">Subject:</strong> Your Portfolio — March Update & Two Actions to Consider</p>
+            <p>Hi Sarah,</p>
+            <p>Your portfolio finished March up <strong style="color:var(--green)">+2.1% (+8.3% YTD)</strong>, ahead of the MSCI World benchmark (+1.4%, +5.7% YTD). Strong performance in technology more than offset healthcare weakness.</p>
+            <p><strong style="color:var(--gold)">Two items for your attention:</strong></p>
+            <p>1. <strong>Tax opportunity ($34,200):</strong> Your healthcare ETF position is down 4.1% — I'd recommend harvesting this loss before month-end to offset gains from your March tech sales. This is a straightforward switch into a comparable fund; no change to your investment strategy.</p>
+            <p>2. <strong>Portfolio rebalance:</strong> With tech performing strongly, your equity weight has drifted to 47% (target: 42%). I've prepared a rebalancing plan that captures some gains while rotating into investment-grade bonds. Net impact after tax: approximately $8,200 cost.</p>
+            <p>Both items are low-disruption and high-value. Happy to walk through on a call — I have availability Thursday 2–4pm.</p>
+            <p style="color:var(--muted)">Warm regards,<br><strong style="color:var(--white2)">James Rothwell</strong><br>Senior Wealth Orchestrator · WealthOS Private Banking</p>
+          </div>
+        </div>
+        <div class="comms-draft">
+          <div class="comms-draft-header">
+            <span style="font-size:16px">📱</span>
+            <div style="flex:1">
+              <div class="comms-draft-subject">In-App Nudge: Tax Loss Harvest Opportunity</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:2px;">Channel: App Notification · Push · Est. read 10 sec</div>
+            </div>
+            <span class="badge green">Auto-Send</span>
+          </div>
+          <div class="comms-draft-body">
+            <p style="background:var(--slate2);padding:12px;border-radius:8px;border-left:3px solid var(--green);">
+              🌿 <strong style="color:var(--white)">Tax opportunity identified</strong><br>
+              Your healthcare position is down 4.1% — ARIA has identified a <strong style="color:var(--green)">$34,200 tax saving</strong> opportunity. Tap to review and approve. Action closes 31 March.
+            </p>
+          </div>
+        </div>
+        <div class="comms-draft">
+          <div class="comms-draft-header">
+            <span style="font-size:16px">📄</span>
+            <div style="flex:1">
+              <div class="comms-draft-subject">Q1 2030 Wealth Review — Executive Summary</div>
+              <div style="font-size:10px;color:var(--muted);margin-top:2px;">Channel: PDF Report · Scheduled delivery · Est. read 4 min</div>
+            </div>
+            <span class="badge amber">RM Review</span>
+          </div>
+          <div class="comms-draft-body">
+            <p><strong style="color:var(--white)">Q1 2030 Wealth Review</strong> <span style="color:var(--muted)">| Prepared for Sarah Chen | Confidential</span></p>
+            <p><strong style="color:var(--gold)">Headline Performance:</strong> Portfolio value £9.82M (+8.3% YTD). Total wealth including property and business interests: £14.2M. Net worth increased £1.06M this quarter.</p>
+            <p><strong style="color:var(--gold)">Goals Progress:</strong> All six goals remain on track or ahead of plan. Retirement goal now projected to be fully funded 4 years early (age 56 vs. target 60).</p>
+            <p><strong style="color:var(--gold)">Recommended Actions:</strong> (1) Approve March tax harvest; (2) Approve Q1 rebalancing; (3) Review Blackstone Infrastructure Partners IV allocation — window closes 18 days.</p>
+            <p><strong style="color:var(--gold)">Looking Ahead:</strong> We recommend scheduling your 2030 IPS review this quarter given the risk score drift. ARIA will prepare a scenario analysis ahead of the meeting.</p>
+          </div>
+        </div>`;
+      if(tab===1) return `
+        <div class="d-section">
+          <div class="d-section-title">Communication Preference Profile</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px;">
+            ${[
+              {label:'Preferred Channel',val:'Email first, then App'},
+              {label:'Communication Frequency',val:'Monthly + event-driven'},
+              {label:'Tone Preference',val:'Data-forward, concise'},
+              {label:'Technical Level',val:'High (CFO background)'},
+              {label:'Response Time',val:'Usually within 4 hours'},
+              {label:'Meeting Preference',val:'Video, 30 min max'},
+              {label:'Best Contact Time',val:'Tue–Thu, 2–5pm'},
+              {label:'Personalisation Score',val:'94/100'},
+            ].map(p=>`<div style="background:var(--card);border-radius:8px;padding:12px;">
+              <div style="font-size:10px;color:var(--muted);font-weight:700;letter-spacing:0.5px;margin-bottom:4px;text-transform:uppercase">${p.label}</div>
+              <div style="font-size:13px;font-weight:600;color:var(--white2)">${p.val}</div>
+            </div>`).join('')}
+          </div>
+          <div class="d-section-title">Sentiment History (Last 6 Interactions)</div>
+          ${[
+            {date:'18 Mar 2030',channel:'Video call',sentiment:'Very Positive',topic:'Q4 review, PE performance',score:92},
+            {date:'03 Mar 2030',channel:'Email',sentiment:'Positive',topic:'Rebalancing discussion',score:78},
+            {date:'14 Feb 2030',channel:'App chat',sentiment:'Neutral',topic:'Market volatility query',score:61},
+            {date:'22 Jan 2030',channel:'Video call',sentiment:'Very Positive',topic:'Goals planning session',score:95},
+            {date:'08 Jan 2030',channel:'Email',sentiment:'Positive',topic:'Tax documents',score:72},
+            {date:'15 Dec 2029',channel:'Phone',sentiment:'Positive',topic:'Year-end tax harvest',score:80},
+          ].map(s=>`<div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border2);font-size:12px;">
+            <div style="color:var(--muted);min-width:90px;">${s.date}</div>
+            <div style="color:var(--white2);flex:1">${s.topic}</div>
+            <div style="color:var(--muted);min-width:70px">${s.channel}</div>
+            <div style="width:50px;text-align:right;font-weight:700;color:${s.score>80?'var(--green)':s.score>65?'var(--amber)':'var(--muted)'}">${s.score}/100</div>
+          </div>`).join('')}
+        </div>`;
+      if(tab===2) return `
+        <div class="d-section">
+          <div class="d-section-title">Active Nudge Queue</div>
+          ${[
+            {priority:'High',icon:'🌿',title:'Tax Loss Harvest — Act Before 31 March',body:'$34,200 opportunity identified. 8 days remaining. Client has approved 2 of 3 prior harvest recommendations.',channel:'App + Email',timing:'Send now'},
+            {priority:'High',icon:'⚡',title:'Risk Profile Drift — IPS Review Prompt',body:'Risk score drifted from 64 to 72. Regulatory requirement to notify and update. Tone: informative, not alarmist.',channel:'Email from RM',timing:'Send this week'},
+            {priority:'Med',icon:'💎',title:'Private Equity Window Closing',body:'Blackstone Infrastructure IV — 18-day window. Client expressed interest in PE expansion at last review. £250K suggested allocation.',channel:'App notification',timing:'Send in 5 days'},
+            {priority:'Med',icon:'🎯',title:'Retirement Goal Milestone',body:'Positive: 4 years ahead of plan. Client will appreciate this news — opportunity to deepen relationship and review goals.',channel:'Video call agenda item',timing:'Next scheduled call'},
+            {priority:'Low',icon:'📋',title:'Annual Review Reminder',body:'IPS review due Q2. Pre-schedule 30-min video call. Agenda: risk profile, goals update, portfolio review.',channel:'Email',timing:'Within 2 weeks'},
+          ].map(n=>`<div style="background:var(--card);border:1px solid var(--border2);border-radius:10px;padding:14px;margin-bottom:10px;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+              <span style="font-size:16px">${n.icon}</span>
+              <div style="flex:1;font-size:12px;font-weight:700;color:var(--white2)">${n.title}</div>
+              <span class="badge ${n.priority==='High'?'red':n.priority==='Med'?'amber':'blue'}">${n.priority}</span>
+            </div>
+            <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:8px">${n.body}</div>
+            <div style="display:flex;gap:12px;font-size:10px;">
+              <span style="color:var(--purple)">📤 ${n.channel}</span>
+              <span style="color:var(--gold)">⏱ ${n.timing}</span>
+            </div>
+          </div>`).join('')}
+        </div>`;
+      if(tab===3) return `
+        <div style="background:rgba(155,109,255,0.08);border:1px solid rgba(155,109,255,0.2);border-radius:10px;padding:14px;margin-bottom:20px;font-size:12px;line-height:1.6;">
+          <strong style="color:var(--purple)">Meeting Prep:</strong> Next call with Sarah Chen — Thursday 20 March, 2:30pm. Estimated duration: 30 minutes. Key items pre-loaded from agent outputs. RM briefing generated.
+        </div>
+        <div class="d-section">
+          <div class="d-section-title">Agenda — 30 Min Video Call</div>
+          ${[
+            {min:'0–3 min',item:'Personal check-in',notes:"Sarah mentioned daughter's A-levels coming up. Ask how it's going. Don't rush — this matters to her."},
+            {min:'3–8 min',item:'Q1 Performance Review',notes:'Portfolio +8.3% YTD, ahead of benchmark. Highlight PE co-invest outperformance. Key message: strategy working.'},
+            {min:'8–14 min',item:'Two Actions for Approval',notes:'(1) Tax harvest $34K — simple, straightforward. (2) Rebalancing plan — net $8.2K cost after tax. Have trade summary ready to share screen.'},
+            {min:'14–20 min',item:'Blackstone PE IV Opportunity',notes:'18-day window. £250K suggested allocation. Sarah\'s PE exposure currently 4% (target range 3–8%). Good fit. Have fund factsheet ready.'},
+            {min:'20–26 min',item:'Goals Update & Retirement Milestone',notes:"Retirement goal 4 years ahead — this will delight her. Ask: 'Does retiring at 56 change anything for you? More ambition, different lifestyle goals?' Great deepening opportunity."},
+            {min:'26–30 min',item:'IPS Review Scheduling',notes:'Risk score drifted — regulatory requirement. Reframe positively: portfolio has done so well it\'s taken on more risk than the IPS says. Good problem to have.'},
+          ].map(a=>`<div style="display:flex;gap:14px;padding:12px;background:var(--card);border-radius:8px;margin-bottom:8px;">
+            <div style="font-size:10px;color:var(--gold);font-weight:700;min-width:60px;padding-top:2px">${a.min}</div>
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--white2);margin-bottom:4px">${a.item}</div>
+              <div style="font-size:11px;color:var(--muted);line-height:1.5">${a.notes}</div>
+            </div>
+          </div>`).join('')}
+        </div>`;
+    }
+  },
+
+  market: {
+    icon:'🌐', color:'#c9a84c', bg:'rgba(201,168,76,0.15)',
+    name:'Market Intelligence', subtitle:'Processing 50,000+ signals · Last update: 2 min ago · 847 sources',
+    tabs:['Top Signals','Macro Dashboard','Earnings Watch','Portfolio Impact'],
+    render(tab) {
+      if(tab===0) return `
+        <div class="d-section">
+          <div class="d-section-title">High-Impact Signals Today</div>
+          ${[
+            {sentiment:'+87',bg:'rgba(0,212,160,0.15)',tc:'var(--green)',headline:'Fed minutes signal pause in rate cycle — "Patient" language returned',source:'Federal Reserve · Official',time:'08:32',impact:'+ve for Growth equities, Fixed Income. Duration extension favourable.',tag:'MACRO'},
+            {sentiment:'+74',bg:'rgba(0,212,160,0.15)',tc:'var(--green)',headline:"NVDA Q1 earnings beat: EPS $8.42 vs $7.91 est. Data centre rev +142% YoY",source:'NASDAQ · Earnings Release',time:'06:15',impact:'+ve for NVDA position (+5.1% portfolio). Watch momentum vs concentration risk.',tag:'EARNINGS'},
+            {sentiment:'-61',bg:'rgba(255,92,108,0.12)',tc:'var(--red)',headline:'UK CPI prints 3.2% vs 2.8% expected — BoE cut timeline pushed to Q4',source:'ONS · UK Economic Data',time:'07:00',impact:'-ve for GBP Fixed Income short-term. Watch duration on UK bond allocation.',tag:'MACRO'},
+            {sentiment:'+52',bg:'rgba(0,212,160,0.15)',tc:'var(--green)',headline:'Blackstone Infrastructure Partners IV final close — $18.4B raised',source:'Blackstone · Press Release',time:'09:15',impact:'Validates PE allocation thesis. BX Infra IV window relevant for Sarah Chen.',tag:'PRIVATE MKTS'},
+            {sentiment:'-44',bg:'rgba(255,92,108,0.12)',tc:'var(--red)',headline:'Healthcare sector under pressure: FDA rejection risk for 3 large-cap drugs',source:'FDA · Reuters',time:'10:02',impact:'-ve for Healthcare weighting. Reinforces XLVH tax harvest recommendation urgency.',tag:'SECTOR'},
+            {sentiment:'+38',bg:'rgba(201,168,76,0.1)',tc:'var(--gold)',headline:'JPMorgan upgrades UK Private Equity outlook: "Discount to NAV at decade low"',source:'JPMorgan Research',time:'07:45',impact:'Supports PE allocation strategy. May present co-investment opportunities.',tag:'RESEARCH'},
+          ].map(n=>`<div class="news-item">
+            <div class="news-sentiment" style="background:${n.bg};color:${n.tc}">${n.sentiment}</div>
+            <div style="flex:1">
+              <div style="display:flex;gap:6px;align-items:center;margin-bottom:4px;">
+                <span class="badge ${n.tc.includes('green')?'green':n.tc.includes('red')?'red':'gold'}" style="font-size:9px">${n.tag}</span>
+                <span style="font-size:10px;color:var(--muted)">${n.source} · ${n.time}</span>
+              </div>
+              <div class="news-headline">${n.headline}</div>
+              <div style="font-size:11px;color:var(--green);margin-top:4px">Portfolio impact: ${n.impact}</div>
+            </div>
+          </div>`).join('')}
+        </div>`;
+      if(tab===1) return `
+        <div class="d-metric-grid">
+          <div class="d-metric"><div class="d-metric-label">MSCI World (MTD)</div><div class="d-metric-val green">+1.4%</div><div class="d-metric-sub">YTD: +5.7%</div></div>
+          <div class="d-metric"><div class="d-metric-label">S&P 500 (MTD)</div><div class="d-metric-val green">+1.8%</div><div class="d-metric-sub">YTD: +7.2%</div></div>
+          <div class="d-metric"><div class="d-metric-label">FTSE 100 (MTD)</div><div class="d-metric-val red">-0.4%</div><div class="d-metric-sub">YTD: +3.1%</div></div>
+          <div class="d-metric"><div class="d-metric-label">US 10yr Yield</div><div class="d-metric-val gold">4.18%</div><div class="d-metric-sub">↓12bps this week</div></div>
+        </div>
+        <div class="d-section">
+          <div class="d-section-title">Macro Regime — AI Classification</div>
+          <div style="background:rgba(74,158,255,0.08);border:1px solid rgba(74,158,255,0.2);border-radius:10px;padding:16px;margin-bottom:16px;">
+            <div style="font-size:14px;font-weight:800;color:var(--blue);margin-bottom:6px;">Current Regime: Late-Cycle Expansion</div>
+            <div style="font-size:12px;color:var(--white2);line-height:1.6">Fed has paused rate hikes. Growth slowing but positive. Credit spreads tightening. Earnings still growing at low-single-digits. Historically favourable for Quality factor and dividend growth equities. Caution warranted on high-beta / speculative positions.</div>
+            <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+              <span class="badge green">Quality Tilt ✓</span>
+              <span class="badge green">Low Vol ✓</span>
+              <span class="badge amber">Tech Concentration ↑</span>
+              <span class="badge blue">Duration Neutral</span>
+            </div>
+          </div>
+          <div class="macro-grid">
+            ${[
+              {label:'US GDP Growth (Q4 2029)',val:'+2.1%',trend:'↓ from 2.8%',color:'var(--amber)'},
+              {label:'US CPI Inflation',val:'2.7%',trend:'Stable near target',color:'var(--green)'},
+              {label:'UK GDP Growth',val:'+0.8%',trend:'↓ slowing',color:'var(--red)'},
+              {label:'UK CPI',val:'3.2%',trend:'↑ above target',color:'var(--red)'},
+              {label:'ECB Policy Rate',val:'2.75%',trend:'Hold — 1 cut priced',color:'var(--muted)'},
+              {label:'Fed Funds Rate',val:'4.25%',trend:'Pause signalled',color:'var(--green)'},
+              {label:'BoE Base Rate',val:'4.50%',trend:'Cut Q4 expected',color:'var(--amber)'},
+              {label:'Credit Spreads (IG)',val:'+82bps',trend:'Tightening',color:'var(--green)'},
+            ].map(m=>`<div class="macro-card">
+              <div class="macro-label">${m.label}</div>
+              <div class="macro-val" style="color:${m.color}">${m.val}</div>
+              <div class="macro-trend" style="color:var(--muted)">${m.trend}</div>
+            </div>`).join('')}
+          </div>
+        </div>`;
+      if(tab===2) return `
+        <div class="d-section">
+          <div class="d-section-title">Earnings Calendar — Portfolio-Relevant</div>
+          <table class="d-table"><thead><tr><th>Company</th><th>Report Date</th><th>Est. EPS</th><th>Portfolio Exposure</th><th>AI Sentiment</th></tr></thead><tbody>
+            ${[
+              ['NVIDIA (NVDA)','Results out','$8.42 ✓','5.1% direct','Very Positive — beat +6.4%','green'],
+              ['Microsoft (MSFT)','28 Mar','$3.21','3.4% direct','Positive — Azure growth beat Q3','green'],
+              ['Apple (AAPL)','01 Apr','$1.58','3.1% direct','Neutral — iPhone cycle concern','amber'],
+              ['Alphabet (GOOGL)','25 Mar','$2.11','2.2% via ETF','Positive — AI monetisation upside','green'],
+              ['Amazon (AMZN)','25 Mar','$1.34','2.1% via ETF','Positive — AWS reacceleration','green'],
+              ['UnitedHealth (UNH)','12 Apr','$6.88','1.8% via XLVH','Negative — regulatory risk','red'],
+              ['JPMorgan (JPM)','11 Apr','$4.62','1.4% via ETF','Neutral — NIM compression','amber'],
+              ['Blackstone (BX)','17 Apr','$1.12','4.0% PE co-invest','Positive — fee-related earnings ↑','green'],
+            ].map(r=>`<tr><td><strong>${r[0]}</strong></td><td style="color:var(--muted)">${r[1]}</td><td>${r[2]}</td><td style="color:var(--muted)">${r[3]}</td><td><span class="badge ${r[5]}">${r[4]}</span></td></tr>`).join('')}
+          </tbody></table>
+        </div>`;
+      if(tab===3) return `
+        <div class="d-section">
+          <div class="d-section-title">Today's Market Signals → Portfolio Impact (Sarah Chen)</div>
+          ${[
+            {signal:'Fed pause confirmed',impact:'Positive for duration extension. Recommend increasing Fixed Income from 23% → 28% as planned. Timing now favourable.',action:'Supports rebalancing plan — proceed',urgency:'green'},
+            {signal:'NVDA earnings beat +6.4%',impact:'NVDA position up est. +4.2% today (+$26K). Tech concentration now 28.4% vs 22.1% benchmark. Overweight risk increasing.',action:'Accelerate trim decision — do not delay',urgency:'amber'},
+            {signal:'UK CPI 3.2% miss',impact:'UK Gilt duration risk elevated. 18% of Fixed Income in UK Gilts. Short-term headwind. Long-term hold thesis intact.',action:'Monitor — no action needed today',urgency:'blue'},
+            {signal:'Healthcare sector weakness',impact:'XLVH down further 1.8% today. Total unrealised loss now -4.1%. Tax harvest window at optimal point.',action:'Approve tax harvest immediately',urgency:'green'},
+            {signal:'BX Infra IV final close $18.4B',impact:'Validates allocation thesis. Window closes 18 days. $250K allocation within Sarah\'s PE target range.',action:'Discuss on Thursday call',urgency:'blue'},
+          ].map(s=>`<div style="background:var(--card);border:1px solid var(--border2);border-radius:10px;padding:14px;margin-bottom:10px;border-left:3px solid ${s.urgency==='green'?'var(--green)':s.urgency==='amber'?'var(--amber)':'var(--blue)'};">
+            <div style="font-size:12px;font-weight:700;color:var(--white2);margin-bottom:6px">Signal: ${s.signal}</div>
+            <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:8px">${s.impact}</div>
+            <div style="font-size:11px;font-weight:600;color:${s.urgency==='green'?'var(--green)':s.urgency==='amber'?'var(--amber)':'var(--blue)'}">→ ${s.action}</div>
+          </div>`).join('')}
+        </div>`;
+    }
+  }
+};
+
+let currentDrawerAgent = null;
+let currentDrawerTab = 0;
+
+function openDrawer(agentId) {
+  const content = drawerContent[agentId];
+  if (!content) return;
+  currentDrawerAgent = agentId;
+  currentDrawerTab = 0;
+  const drawer = document.getElementById('agentDrawer');
+  document.getElementById('drawerHeader').innerHTML = `
+    <div class="drawer-icon" style="background:${content.bg}">${content.icon}</div>
+    <div>
+      <div class="drawer-title">${content.name}</div>
+      <div class="drawer-subtitle">${content.subtitle}</div>
+    </div>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>`;
+  renderDrawerTabs(content);
+  renderDrawerBody(content, 0);
+  drawer.classList.add('open');
+}
+
+function renderDrawerTabs(content) {
+  document.getElementById('drawerTabs').innerHTML = content.tabs.map((t,i) =>
+    `<div class="drawer-tab${i===0?' active':''}" onclick="switchDrawerTab(${i})">${t}</div>`
+  ).join('');
+}
+
+function switchDrawerTab(idx) {
+  currentDrawerTab = idx;
+  document.querySelectorAll('.drawer-tab').forEach((t,i) => t.classList.toggle('active', i===idx));
+  const content = drawerContent[currentDrawerAgent];
+  renderDrawerBody(content, idx);
+}
+
+function renderDrawerBody(content, tabIdx) {
+  document.getElementById('drawerBody').innerHTML = content.render(tabIdx);
+}
+
+function closeDrawer() {
+  document.getElementById('agentDrawer').classList.remove('open');
+}
+
+const clients=[{name:'Sarah Chen',initials:'SC',aum:'$12.5M',color:'#4a9eff',priority:'high',score:94,flags:['rebal','tax']},{name:'Marcus Webb',initials:'MW',aum:'$8.2M',color:'#9b6dff',priority:'med',score:71,flags:['life']},{name:'Priya Sharma',initials:'PS',aum:'$22.1M',color:'#00d4a0',priority:'high',score:88,flags:['risk','rebal']},{name:'David Okafor',initials:'DO',aum:'$5.7M',color:'#f5a623',priority:'low',score:42,flags:['tax']},{name:'Elena Vasquez',initials:'EV',aum:'$31.4M',color:'#ff5c6c',priority:'high',score:91,flags:['risk','life']},{name:'Kenji Tanaka',initials:'KT',aum:'$9.8M',color:'#c9a84c',priority:'med',score:65,flags:['rebal']}];
+const agentCards=[{id:'portfolio',icon:'📈',name:'Portfolio Optimizer',role:'Asset Allocation',color:'#4a9eff',status:'working',activity:'Analysing factor exposures for Sarah Chen — running 1,200 scenario simulations...'},{id:'risk',icon:'🛡',name:'Risk & Compliance',role:'Risk Scoring',color:'#ff5c6c',status:'working',activity:'Cross-checking compliance rules for Priya Sharma PE allocation...'},{id:'tax',icon:'⚡',name:'Tax Optimization',role:'Tax Alpha',color:'#f5a623',status:'done',output:'Tax loss harvest identified: $34,200 opportunity in XLVH. Action drafted.'},{id:'market',icon:'🌐',name:'Market Intelligence',role:'Macro Signals',color:'#c9a84c',status:'working',activity:'Processing Fed minutes + 847 earnings calls for portfolio impact...'},{id:'goals',icon:'✦',name:'Life Goals Agent',role:'Goal Planning',color:'#00d4a0',status:'done',output:'Sarah Chen retirement: 84% funded. 4 years ahead of plan.'},{id:'comms',icon:'💬',name:'Client Comms',role:'Personalisation',color:'#9b6dff',status:'waiting',activity:'Waiting for Portfolio Optimizer before drafting client brief...'}];
+const agentDetails={rm:{icon:'👤',color:'#c9a84c',bg:'rgba(201,168,76,0.15)',name:'Relationship Manager',type:'Human · Trust Layer',desc:'The RM is no longer a data analyst. In 2030, the RM is an Orchestrator — the human at the apex who provides irreplaceable judgment, emotional intelligence, and ethical oversight.',caps:['Sets strategic direction for AI agents','Approves high-stakes recommendations','Deepens client relationships through empathy','Handles sensitive life events','Provides ethical guardrails for AI outputs']},orch:{icon:'⬡',color:'#4a9eff',bg:'rgba(74,158,255,0.15)',name:'Orchestrator Agent',type:'AI · Coordination Layer',desc:'The central nervous system of the wealth management AI stack. Decomposes tasks, manages agent dependencies, aggregates outputs, and escalates to the human RM when needed.',caps:['Decomposes complex tasks into agent workflows','Manages execution sequencing','Synthesises conflicting recommendations','Escalates when confidence is below threshold','Maintains real-time model of each client']},portfolio:{icon:'📈',color:'#4a9eff',bg:'rgba(74,158,255,0.15)',name:'Portfolio Optimization Agent',type:'AI · Specialist',desc:'Runs continuous factor analysis across every client portfolio, identifying allocation drift and modelling rebalancing actions that optimise for risk-adjusted returns.',caps:['Continuous factor exposure monitoring','Dynamic tax-aware rebalancing','Alternative investment sizing','Liquidity-aware construction','Benchmark-relative optimisation']},risk:{icon:'🛡',color:'#ff5c6c',bg:'rgba(255,92,108,0.15)',name:'Risk & Compliance Agent',type:'AI · Specialist',desc:'Monitors risk in real time across market, credit, liquidity, and concentration dimensions. Simultaneously runs compliance checks against MiFID II, FATCA, and suitability frameworks.',caps:['Real-time risk scoring (12 dimensions)','Pre-trade compliance checking','Regulatory reporting automation','Stress testing 10,000+ scenarios','Client suitability monitoring']},market:{icon:'🌐',color:'#c9a84c',bg:'rgba(201,168,76,0.15)',name:'Market Intelligence Agent',type:'AI · Data Layer',desc:'An always-on intelligence layer ingesting earnings transcripts, central bank communications, geopolitical signals, and alternative data — translating macro signals into portfolio implications.',caps:['Processing 50,000+ signals daily','Earnings call transcript analysis','Alternative data integration','Macro regime classification','Personalised market briefings']},goals:{icon:'✦',color:'#00d4a0',bg:'rgba(0,212,160,0.15)',name:'Life Goals & Planning Agent',type:'AI · Specialist',desc:'Goes beyond financial planning to become a life companion. Models goals across retirement, education, property, and business exits. Runs Monte Carlo simulations on goal achievement.',caps:['Life event detection & modelling','Goal-based portfolio construction','Education, retirement, property planning','Business succession support','Philanthropic & legacy planning']},comms:{icon:'💬',color:'#9b6dff',bg:'rgba(155,109,255,0.15)',name:'Client Communication Agent',type:'AI · Interface Layer',desc:'Translates complex AI insights into personalised, human-readable narratives tailored to each client\'s financial literacy and communication preferences.',caps:['Personalised insight generation','Proactive nudge drafting','Multi-channel delivery orchestration','Tone calibration per client','Market commentary tailoring']},tax:{icon:'⚡',color:'#f5a623',bg:'rgba(245,166,35,0.15)',name:'Tax Optimization Agent',type:'AI · Specialist',desc:'Continuous tax intelligence monitoring every position for harvesting opportunities and wrapper inefficiencies. Coordinates with Portfolio Optimizer for tax-efficient trade execution.',caps:['Continuous tax loss harvesting','Investment wrapper optimisation','CGT timing & allowance management','Inheritance tax planning','Cross-border tax compliance']}};
+const aiResponses={tax:`Great question, Sarah. Here\'s what my Tax Optimization Agent has identified:\n\n**Tax Loss Harvest:** Your XLVH healthcare position is down 4.1%, presenting a **$34,200 harvesting opportunity** to offset gains from your tech position sales.\n\n**Wrapper Utilisation:** You have $14,000 of ISA allowance unused. I recommend redirecting your quarterly dividend income there before April 5th.\n\n**Capital Gains:** You\'re £2,300 below your annual CGT allowance — I suggest we crystallise some gains before year-end. Shall I model the full tax action plan?`,performance:`Your portfolio is having a strong year, Sarah:\n\n📈 **YTD Return: +8.3%** (vs benchmark +5.7% — outperforming by 260bps)\n\n**Top contributors:**\n• US Technology: +14.2%\n• Private Equity co-invest: +11.8%\n• Hedged Fixed Income: +3.1%\n\n**Drag:** Healthcare equity -1.2% (the tax harvest candidate)\n\nYour Sharpe ratio stands at 1.42 — excellent risk-adjusted performance. You\'re tracking 4 years ahead of your 10-year wealth plan.`,goals:`🎯 **Retirement at 60:** **84% probability of full funding** at your target £8M pot. You\'re on track to hit this by age 56 — 4 years ahead.\n\n🏠 **Holiday Home (Tuscany):** Target €2.1M. Currently 61% funded. I recommend increasing your Italian property fund allocation by 3%.\n\n🎓 **Children\'s Education:** £450K target — fully funded via Junior ISA.\n\n💝 **Philanthropic Foundation:** £2M target achievable by 2031. I can connect this with estate planning for maximum tax efficiency.`,rebalance:`Your portfolio has drifted from target due to strong equity performance:\n\n**Current vs Target:**\n• Equities: 47% → target 42% (**trim 5%**)\n• Fixed Income: 23% → target 28% (**add 5%**)\n• Alternatives: 18% ✓ · Cash: 12% ✓\n\n**Action:** Sell $580K in US tech and rotate into IG Corporate Bonds and EM Debt.\n\n**Tax impact:** Net CGT of ~$12,400, partially offset by the healthcare harvest. **Net cost after tax alpha: $8,200.**\n\nShall I generate the full trade instruction for James to approve?`,default:`That\'s a thoughtful question. Based on my analysis of your portfolio and current market conditions, I\'d recommend we look at this from several angles — your risk profile, tax position, and goal trajectory. I\'m running a comprehensive analysis now. James Rothwell has also been briefed and can discuss the strategic implications with you this week. Would you like me to schedule a call?`};
+
+function getAIResponse(m){m=m.toLowerCase();if(m.includes('tax')||m.includes('harvest'))return aiResponses.tax;if(m.includes('perform')||m.includes('return')||m.includes('how is'))return aiResponses.performance;if(m.includes('goal')||m.includes('retire')||m.includes('review'))return aiResponses.goals;if(m.includes('rebalanc'))return aiResponses.rebalance;return aiResponses.default;}
+function appendMsg(role,text){const box=document.getElementById('chatMessages');const div=document.createElement('div');div.className='msg '+role;const formatted=text.replace(/\*\*(.*?)\*\*/g,'<strong style="color:var(--gold2)">$1</strong>').replace(/\n/g,'<br>');div.innerHTML=`<div class="msg-avatar">${role==='ai'?'A':'SR'}</div><div><div class="msg-name">${role==='ai'?'ARIA · AI WEALTH ADVISOR':'SARAH RICHARDSON'}</div><div class="msg-bubble">${formatted}</div></div>`;box.appendChild(div);box.scrollTop=box.scrollHeight;}
+function showTyping(){const box=document.getElementById('chatMessages');const div=document.createElement('div');div.className='msg ai';div.id='typing';div.innerHTML=`<div class="msg-avatar">A</div><div><div class="msg-name">ARIA · AI WEALTH ADVISOR</div><div class="msg-bubble"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div></div>`;box.appendChild(div);box.scrollTop=box.scrollHeight;}
+function sendChat(){const i=document.getElementById('chatInput');const m=i.value.trim();if(!m)return;i.value='';appendMsg('user',m);showTyping();setTimeout(()=>{const t=document.getElementById('typing');if(t)t.remove();appendMsg('ai',getAIResponse(m));},1200+Math.random()*600);}
+function sendQuick(m){document.getElementById('chatInput').value=m;sendChat();}
+function setView(v,btn){document.querySelectorAll('.view').forEach(e=>e.classList.remove('active'));document.getElementById(v+'-view').classList.add('active');document.querySelectorAll('.view-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');if(v==='rm')renderRM();}
+function activateTab(t){document.querySelectorAll('.chart-tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');drawChart();}
+function drawChart(){const c=document.getElementById('perfChart');if(!c)return;const ctx=c.getContext('2d');c.width=c.offsetWidth;c.height=c.offsetHeight;const W=c.width,H=c.height,pts=30;const data=[];let v=50;for(let i=0;i<pts;i++){v+=(Math.random()-0.38)*4;v=Math.max(20,Math.min(80,v));data.push(v);}const scale=(H*0.7)/Math.max(...data);const bench=data.map(d=>d*0.88);const toX=i=>(i/(pts-1))*W;const toY=v=>H-20-(v*scale*0.8);ctx.clearRect(0,0,W,H);ctx.strokeStyle='rgba(255,255,255,0.04)';ctx.lineWidth=1;for(let i=0;i<5;i++){const y=20+(i/4)*(H-40);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}ctx.beginPath();ctx.strokeStyle='rgba(136,146,164,0.35)';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);bench.forEach((v,i)=>i===0?ctx.moveTo(toX(i),toY(v)):ctx.lineTo(toX(i),toY(v)));ctx.stroke();ctx.setLineDash([]);const grad=ctx.createLinearGradient(0,0,0,H);grad.addColorStop(0,'rgba(201,168,76,0.25)');grad.addColorStop(1,'rgba(201,168,76,0)');ctx.beginPath();data.forEach((v,i)=>i===0?ctx.moveTo(toX(i),toY(v)):ctx.lineTo(toX(i),toY(v)));ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fillStyle=grad;ctx.fill();ctx.beginPath();ctx.strokeStyle='#c9a84c';ctx.lineWidth=2.5;ctx.lineJoin='round';data.forEach((v,i)=>i===0?ctx.moveTo(toX(i),toY(v)):ctx.lineTo(toX(i),toY(v)));ctx.stroke();ctx.beginPath();ctx.arc(toX(pts-1),toY(data[pts-1]),5,0,Math.PI*2);ctx.fillStyle='#c9a84c';ctx.fill();ctx.font='10px system-ui';ctx.fillStyle='rgba(201,168,76,0.8)';ctx.fillText('Your Portfolio',8,16);ctx.strokeStyle='rgba(136,146,164,0.5)';ctx.lineWidth=1;ctx.setLineDash([4,4]);ctx.beginPath();ctx.moveTo(95,12);ctx.lineTo(112,12);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='rgba(136,146,164,0.7)';ctx.fillText('Benchmark',115,16);}
+function renderRM(){const list=document.getElementById('client-list');const flagLabels={rebal:'Rebalance',tax:'Tax',risk:'Risk',life:'Life Event'};list.innerHTML=clients.map((c,i)=>`<div class="client-item${i===0?' selected':''}" onclick="document.querySelectorAll('.client-item').forEach(e=>e.classList.remove('selected'));this.classList.add('selected')"><div class="ci-avatar" style="background:linear-gradient(135deg,${c.color}33,${c.color}55);color:${c.color}">${c.initials}</div><div class="ci-info"><div class="ci-name">${c.name}</div><div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px;">${c.flags.map(f=>`<span class="ai-flag-tag ${f}">${flagLabels[f]}</span>`).join('')}</div></div><div class="ci-right"><div class="priority-score ${c.priority}">${c.score}</div><div style="font-size:10px;color:var(--muted);margin-top:2px;">${c.aum}</div></div></div>`).join('');const grid=document.getElementById('agents-grid');const hasDetail=['portfolio','risk','goals','comms','market'];grid.innerHTML=agentCards.map(a=>`<div class="agent-card ${a.status}" onclick="if(event.target.tagName!=='BUTTON')openDrawer('${a.id}')"><div class="agent-header"><div class="agent-icon" style="background:${a.color}22;color:${a.color}">${a.icon}</div><div><div class="agent-name">${a.name}</div><div class="agent-role">${a.role}</div></div><div class="agent-status-badge ${a.status}">${a.status==='working'?'<div class="status-spin"></div>Running':a.status==='done'?'✓ Done':'⏳ Waiting'}</div></div>${a.status==='working'?`<div class="agent-progress"><div class="agent-progress-bar"></div></div><div class="agent-activity">${a.activity}</div>`:''}${a.status==='done'?`<div class="agent-output">${a.output}</div>`:''}${a.status==='waiting'?`<div class="agent-activity" style="margin-top:6px;">${a.activity}</div>`:''}${hasDetail.includes(a.id)?`<button class="agent-view-btn" onclick="openDrawer('${a.id}')">View Full Output →</button>`:''}</div>`).join('');}
+function reviewOutputs(btn){btn.textContent='✓ Reviewing...';btn.disabled=true;setTimeout(()=>{btn.textContent='✓ 3 Actions Approved';btn.style.background='linear-gradient(135deg,var(--green),var(--green2))';},1000);}
+function approveAll(btn){btn.textContent='⚡ All Approved';btn.style.background='linear-gradient(135deg,var(--green),var(--green2))';btn.style.color='var(--navy)';}
+function toggleArch(){const o=document.getElementById('archOverlay');const btn=document.getElementById('arch-toggle-btn');const open=o.classList.toggle('open');btn.classList.toggle('active',open);btn.textContent=open?'✕ Close Architecture':'⬡ Agent Architecture';if(open)renderArchSummary();}
+function renderArchSummary(){const el=document.getElementById('agent-list-summary');const items=[{color:'#c9a84c',name:'Human RM',role:'Trust & Strategy'},{color:'#4a9eff',name:'Orchestrator',role:'Coordination'},{color:'#4a9eff',name:'Portfolio Optimizer',role:'Allocation & Alpha'},{color:'#ff5c6c',name:'Risk & Compliance',role:'Risk Governance'},{color:'#c9a84c',name:'Market Intelligence',role:'Data & Signals'},{color:'#00d4a0',name:'Life Goals',role:'Goal Planning'},{color:'#9b6dff',name:'Client Comms',role:'Communication'},{color:'#f5a623',name:'Tax Optimization',role:'Tax Alpha'}];el.innerHTML=items.map(a=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border2);"><div style="width:8px;height:8px;border-radius:2px;background:${a.color};flex-shrink:0"></div><div style="font-size:12px;color:var(--white2);font-weight:600;">${a.name}</div><div style="font-size:11px;color:var(--muted);margin-left:auto;">${a.role}</div></div>`).join('');}
+function selectAgent(id){const d=agentDetails[id];if(!d)return;const c=document.getElementById('arch-content');c.innerHTML=`<button onclick="document.getElementById('arch-content').innerHTML='';renderArchSummary();" style="background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:12px;margin-bottom:16px;">← All Agents</button><div class="agent-detail-icon" style="background:${d.bg}">${d.icon}</div><div class="agent-detail-name">${d.name}</div><div class="agent-detail-type">${d.type}</div><div class="agent-detail-desc">${d.desc}</div><div class="agent-detail-caps">Capabilities</div>${d.caps.map(cap=>`<div class="agent-cap-item">${cap}</div>`).join('')}`;}
+window.addEventListener('load',()=>setTimeout(drawChart,100));
+window.addEventListener('resize',drawChart);
+</script>
+</body>
+</html>
